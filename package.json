@@ -1,0 +1,15 @@
+{
+  "name": "kyuspress",
+  "version": "1.0.0",
+  "description": "커스텀 vanilla WAS: kyuspress 및 demo 커뮤니티 애플리케이션: kyummunity",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "prettier": "^3.3.3",
+    "sass": "^1.79.3"
+  }
+}
