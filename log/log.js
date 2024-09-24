@@ -52,4 +52,5 @@ function initLogger(usage = "dev") {
   return logger;
 }
 
-export { initLogger };
+const logger = initLogger();
+export { logger, initLogger };

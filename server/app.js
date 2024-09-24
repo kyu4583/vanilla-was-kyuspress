@@ -10,13 +10,13 @@ const server = net.createServer((socket) => {
     // console.log(socket.remotePort);
     if (request.includes("GET")) {
       const response = "Hello, World!";
-      socket.write("HTTP/1.1 200 OK\r\n");
+      socket.write("HTTP/1.1 200 OK\r\n"); // http.setVersion('1.1').setResponseCode('200');
       // socket.write('Content-Type: text/plain\r\n');
-      socket.write("Connection: keep-alive\r\n");
-      socket.write(`Content-Length: ${response.length}\r\n`);
+      socket.write("Connection: keep-alive\r\n"); // 1.1 자동
+      socket.write(`Content-Length: ${response.length}\r\n`); // 항상 자동
       //socket.write('Connection: close\r\n');
-      socket.write("\r\n");
-      socket.write("Hello, World!\r\n");
+      socket.write("\r\n"); // 항상 자동
+      socket.write("Hello, World!\r\n"); // http.setBody('Hello, World!');
       socket.setKeepAlive(true, 3);
       // socket.write('\r\n');
       // socket.end();
