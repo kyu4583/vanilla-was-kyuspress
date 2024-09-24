@@ -1,47 +1,55 @@
 import winston from "winston";
-
-function initLogger(usage = 'dev') {
-    const logger = winston.createLogger({
-        level: 'info',
+import path from "path";
+function initLogger(usage = "dev") {
+  const logger = winston.createLogger({
+    level: "info",
+    format: winston.format.combine(
+      winston.format.timestamp(),
+      winston.format.json(),
+    ),
+    transports: [
+      new winston.transports.File({
+        filename: path.join(__dirname, `../log/${usage}-error.log`),
+        level: "error",
         format: winston.format.combine(
-            winston.format.timestamp(),
-            winston.format.json()
+          winston.format.timestamp(),
+          winston.format.json(),
         ),
-        transports: [
-            new winston.transports.File({ 
-                filename: `../log/${usage}-error.log`, 
-                level: 'error',
-                format: winston.format.combine(
-                    winston.format.timestamp(),
-                    winston.format.json()
-                )
-            }),
-            new winston.transports.File({ 
-                filename: `../log/${usage}-warn.log`, 
-                level: 'warn',
-                format: winston.format.combine(
-                    winston.format.timestamp(),
-                    winston.format.json()
-                )
-            }),
-            new winston.transports.File({ 
-                filename: `../log/${usage}-info.log`, 
-                level: 'info',
-                format: winston.format.combine(
-                    winston.format.timestamp(),
-                    winston.format.json()
-                )
-            }),
-            new winston.transports.Console({
-                format: winston.format.combine(
-                    winston.format.colorize(), 
-                    winston.format.timestamp(),
-                    winston.format.simple()
-                )
-            })
-        ]
-    });
-    return logger;
+      }),
+      new winston.transports.File({
+        filename: path.join(__dirname, `../log/${usage}-warn.log`),
+        level: "warn",
+        format: winston.format.combine(
+          winston.format.timestamp(),
+          winston.format.json(),
+        ),
+      }),
+      new winston.transports.File({
+        filename: path.join(__dirname, `../log/${usage}-info.log`),
+        level: "info",
+        format: winston.format.combine(
+          winston.format.timestamp(),
+          winston.format.json(),
+        ),
+      }),
+      new winston.transports.File({
+        filename: path.join(__dirname, `../log/${usage}-http.log`),
+        level: "http",
+        format: winston.format.combine(
+          winston.format.timestamp(),
+          winston.format.json(),
+        ),
+      }),
+      new winston.transports.Console({
+        format: winston.format.combine(
+          winston.format.colorize(),
+          winston.format.timestamp(),
+          winston.format.simple(),
+        ),
+      }),
+    ],
+  });
+  return logger;
 }
 
 export { initLogger };
