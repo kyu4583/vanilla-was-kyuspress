@@ -8,16 +8,16 @@ describe("클라이언트가 서버에 요청을 하면", () => {
   const logger = initLogger("test");
   let server;
   let request;
-  
+
   const testSocketResponseHandler = (socket) => {
     socket.on("data", (data) => {
-        request = JSON.stringify(data.toString());
-        logger.info(request);
-        socket.write("HTTP/1.1 200 OK\r\n");
-        socket.write("\r\n");
-        socket.end();
-      });
-}
+      request = JSON.stringify(data.toString());
+      logger.info(request);
+      socket.write("HTTP/1.1 200 OK\r\n");
+      socket.write("\r\n");
+      socket.end();
+    });
+  };
 
   afterEach(() => {
     if (server) {
@@ -26,10 +26,8 @@ describe("클라이언트가 서버에 요청을 하면", () => {
   });
 
   it("서버에서 Request 객체의 내용을 로그로 출력하고 저장한다.", async () => {
-
-
     server = await initServer(3000, testSocketResponseHandler, () => {
-        logger.info(`server listing 3000...`)
+      logger.info(`server listing 3000...`);
     });
 
     await new Promise((resolve) => {

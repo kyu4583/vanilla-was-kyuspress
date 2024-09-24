@@ -6,7 +6,7 @@ function initServer(port, socketHandler, callback, ...callbackArgs) {
       callback(...callbackArgs);
       resolve(server);
     });
-  })
+  });
 }
 
 export { initServer };

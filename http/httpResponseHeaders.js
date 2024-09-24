@@ -1,5 +1,4 @@
 export const httpResponseHeaders = {
-    CONTENT_TYPE: 'content-type',
-    CONTENT_LENGTH: 'content-length'
-}
-
+  CONTENT_TYPE: "content-type",
+  CONTENT_LENGTH: "content-length",
+};
