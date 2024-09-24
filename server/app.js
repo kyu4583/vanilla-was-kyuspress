@@ -1,7 +1,10 @@
-const net = require('net');
-
+import net from 'net';
+import { initLogger } from '../log/log.js';
+const logger = initLogger();
 const server = net.createServer(socket => {
     socket.on('data', data => {
+
+        logger.info('server');
         const request = data.toString();
         console.log("Received request");
         console.log(request);
