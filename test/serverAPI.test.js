@@ -5,7 +5,7 @@ import { initLogger } from "../log/log.js";
 import fs from "fs";
 import path from "path";
 
-describe("서버 API 테스트", () => {
+describe("클라이언트가 서버에서 자원을 요청할 때,", () => {
   let server;
   const logger = initLogger("test");
   const socketHandler = (socket) => {
@@ -40,7 +40,7 @@ describe("서버 API 테스트", () => {
     }
   });
 
-  it("index GET 요청 응답 테스트", async () => {
+  it("sample.html 자원을 요청하면 해당 html 파일에 대한 데이터를 HTTP 응답으로 반환한다.", async () => {
     const index = fs.readFileSync(
       path.join(__dirname, "../static/views/sample.html"),
       "utf-8",
@@ -71,7 +71,7 @@ describe("서버 API 테스트", () => {
     });
   });
 
-  it("form GET 요청 응답 테스트", async () => {
+  it("user/form.html 자원을 요청하면 해당 html 파일에 대한 데이터를 HTTP 응답으로 반환한다.", async () => {
     const index = fs.readFileSync(
       path.join(__dirname, "../static/views/user/form.html"),
       "utf-8",
