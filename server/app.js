@@ -4,10 +4,11 @@ const logger = initLogger();
 const server = net.createServer(socket => {
     socket.on('data', data => {
 
-        logger.info('server');
+
         const request = data.toString();
+        // logger.info(request);
+        console.log(JSON.stringify(request));
         console.log("Received request");
-        console.log(request);
         console.log(socket.remotePort);
         if (request.includes('GET')) {
             const response = 'Hello, World!';
