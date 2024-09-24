@@ -11,8 +11,6 @@ describe("서버 API 테스트", () => {
   const socketHandler = (socket) => {
     socket.on("data", (data) => {
       const request = new HttpRequest(data.toString());
-      // const response = someService.processMethod(request);
-
       request.processMethod(socket);
     });
   };
@@ -105,6 +103,7 @@ describe("서버 API 테스트", () => {
   });
 });
 
+//   테스트 예정
 //   test("favicon GET 요청 응답 테스트", () => {
 //     let favicon = "";
 //     if (fs.existsSync("../static/favicon.ico")) {

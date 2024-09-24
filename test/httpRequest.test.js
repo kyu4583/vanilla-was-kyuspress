@@ -19,7 +19,7 @@ describe("클라이언트가 서버에 요청을 하면", () => {
     });
   };
 
-  afterEach(() => {
+  afterAll(() => {
     if (server) {
       server.close();
     }
