@@ -1,16 +1,9 @@
-const res = new HttpResponse();
-res
-  .setVersion("1.1")
-  .setResponseCode("200")
-  .setBody("Hello, World!")
-  .toString();
-
-const reqString = "~~~~";
-const req = new HttpRequest(reqString); // 객체화, 유효성 검사
-const dest = req.getDestination();
-const method = req.getMethod();
+import { httpResponseHeaders } from "./httpResponseHeaders";
 
 export class HttpResponse {
+    constructor() {
+      this.headers = {};
+    }
 
     setVersion(version) {
       this.version = version;
@@ -22,14 +15,14 @@ export class HttpResponse {
       return this;
     }
   
-    setContentType(contentType) {
-      this.contentType = contentType;
+    setHeader(key, value) {
+      this.headers[key] = value;
       return this;
     }
   
     setBody(body) {
       this.body = body;
-      this.contentLength = body.length;
+      this.setHeader(httpResponseHeaders.CONTENT_LENGTH, body.length);
       return this;
     }
   
@@ -46,12 +39,8 @@ export class HttpResponse {
         response += "200 OK\r\n";
       }
   
-      if (this.contentType) {
-        response += `Content-Type: ${this.contentType}\r\n`;
-      }
-  
-      if (this.contentLength !== undefined) {
-        response += `Content-Length: ${this.contentLength}\r\n`;
+      for (const key in this.headers) {
+        response += `${key}: ${this.headers[key]}\r\n`;
       }
   
       response += "\r\n";
@@ -74,11 +63,11 @@ export class HttpResponse {
       this.body = '';
   
       this.parse();
-      this.validate();
     }
   
     parse() {
       const [requestLine, ...rest] = this.rawRequest.split('\r\n');
+      
       const [method, destination, version] = requestLine.split(' ');
   
       this.method = method;
@@ -86,6 +75,7 @@ export class HttpResponse {
       this.version = version;
   
       let isBody = false;
+
       for (const line of rest) {
         if (line === '') {
           isBody = true;
@@ -93,7 +83,7 @@ export class HttpResponse {
         }
   
         if (!isBody) {
-          const [key, value] = line.split(': ');
+          const [key, value] = line.split(':').map(x => x.trim());
           this.headers[key.toLowerCase()] = value;
         } else {
           this.body += line + '\r\n';
@@ -103,21 +93,6 @@ export class HttpResponse {
       this.body = this.body.trim();
     }
   
-    validate() {
-      if (!['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'HEAD', 'OPTIONS'].includes(this.method)) {
-        throw new Error('Invalid HTTP method');
-      }
-  
-      if (!this.destination.startsWith('/')) {
-        throw new Error('Invalid destination format');
-      }
-  
-      if (!this.version.startsWith('HTTP/')) {
-        throw new Error('Invalid HTTP version');
-      }
-  
-      // Additional validations can be added here
-    }
   
     getDestination() {
       return this.destination;
@@ -139,9 +114,3 @@ export class HttpResponse {
       return this.version;
     }
   }
-  
-  // Usage example:
-  // const reqString = "GET /index.html HTTP/1.1\r\nHost: www.example.com\r\nUser-Agent: Mozilla/5.0\r\n\r\n";
-  // const req = new HttpRequest(reqString);
-  // const dest = req.getDestination();
-  // const method = req.getMethod();

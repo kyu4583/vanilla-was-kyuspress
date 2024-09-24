@@ -33,7 +33,7 @@ describe("클라이언트가 서버에 요청을 하면", () => {
     });
 
     await new Promise((resolve) => {
-      http.get("http://localhost:3000", () => {
+      fetch("http://localhost:3000").then(() => {
         resolve();
       });
     });
