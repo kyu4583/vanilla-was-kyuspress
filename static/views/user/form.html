@@ -2,7 +2,51 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Title</title>
+    <title>회원가입</title>
+    <link rel="stylesheet" href="../../stylesheets/style.css" />
   </head>
-  <body></body>
+  <body>
+    <div class="container">
+      <div class="navBar">
+        <div class="navBar__title">HELLO, WEB!</div>
+        <button class="buttonSmall">로그인/회원가입</button>
+      </div>
+      <div class="userFormBanner">
+        <div class="userFormBanner__title">회원가입</div>
+      </div>
+      <div class="userFormBody">
+        <div class="inputBox" id="emailInputBox">
+          <label class="inputBox__label" for="email">이메일</label>
+          <input
+            class="inputBox__input"
+            type="email"
+            id="email"
+            name="email"
+            placeholder="이메일을 입력해주세요"
+          />
+        </div>
+        <div class="inputBox" id="nicknameInputBox">
+          <label class="inputBox__label" for="nickname">닉네임</label>
+          <input
+            class="inputBox__input"
+            type="text"
+            id="nickname"
+            name="nickname"
+            placeholder="닉네임을 입력해주세요"
+          />
+        </div>
+        <div class="inputBox" id="passwordInputBox">
+          <label class="inputBox__label" for="password">비밀번호</label>
+          <input
+            class="inputBox__input"
+            type="password"
+            id="password"
+            name="password"
+            placeholder="비밀번호를 입력해주세요"
+          />
+        </div>
+      </div>
+      <button class="buttonLarge" id="registerButton">회원가입</button>
+    </div>
+  </body>
 </html>

@@ -30,21 +30,22 @@
   --border-radius-default: var(--num-100);
 }
 
-.displayL {
+.displayL,
+.userFormBanner__title {
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-medium);
   line-height: 100%;
 }
 
 .displayR,
-.banner__title {
+.mainBanner__title {
   font-size: var(--font-size-l);
   font-weight: var(--font-weight-medium);
   line-height: normal;
 }
 
 .boldR,
-.banner__subtitle,
+.mainBanner__subtitle,
 .navBar__title,
 .buttonLarge {
   font-size: var(--font-size-r);
@@ -53,6 +54,7 @@
 }
 
 .boldS,
+.loginButtonCaption__link,
 .inputBox__label,
 .buttonSmall {
   font-size: var(--font-size-s);
@@ -68,6 +70,7 @@
 }
 
 .bodyS,
+.loginButtonCaption,
 .inputBox__caption {
   font-size: var(--font-size-s);
   font-weight: var(--font-weight-regular);
@@ -125,22 +128,23 @@
   min-height: var(--num-800);
   border-radius: var(--border-radius-default);
   padding: var(--num-100) var(--num-200);
-  gap: var(--num-100);
   border: 1px solid var(--gray100);
   background-color: var(--white);
+  box-sizing: border-box;
 }
 .inputBox--active,
 .inputBox:focus-within {
   border-color: var(--primary);
 }
-.inputBox--active .inputInfo__label,
-.inputBox:focus-within .inputInfo__label {
+.inputBox--active .inputBox__label,
+.inputBox:focus-within .inputBox__label {
   color: var(--primary);
 }
 .inputBox__label {
   color: var(--gray300);
 }
 .inputBox__input {
+  margin-top: var(--num-100);
   width: 100%;
   border: none;
   background: transparent;
@@ -149,29 +153,32 @@
 .inputBox__input::placeholder {
   color: var(--gray200);
 }
-.inputBox--filled .inputInfo__label {
+.inputBox__input:focus {
+  outline: none;
+}
+.inputBox--filled .inputBox__label {
   color: var(--gray300);
 }
-.inputBox--filled .inputInfo__input {
+.inputBox--filled .inputBox__input {
   color: var(--black);
 }
 .inputBox:disabled {
   background-color: var(--off-white);
   cursor: not-allowed;
 }
-.inputBox:disabled .inputInfo__input {
+.inputBox:disabled .inputBox__input {
   cursor: not-allowed;
 }
 .inputBox--success {
   border-color: var(--secondarygreen);
 }
-.inputBox--success .inputInfo__label {
+.inputBox--success .inputBox__label {
   color: var(--secondarygreen);
 }
 .inputBox--error {
   border-color: var(--secondaryred);
 }
-.inputBox--error .inputInfo__label {
+.inputBox--error .inputBox__label {
   color: var(--secondaryred);
 }
 .inputBox__caption {
@@ -199,7 +206,7 @@
   color: var(--black);
 }
 
-.banner {
+.mainBanner {
   width: calc(var(--num-500) * 26);
   height: calc(var(--num-800) + var(--num-1000));
   background-color: var(--primary);
@@ -211,16 +218,54 @@
   justify-content: center;
   gap: var(--num-50);
 }
-.banner__subtitle {
+.mainBanner__subtitle {
   width: 960px;
   height: 23px;
   color: var(--gray100);
   margin-bottom: var(--number-100);
 }
-.banner__title {
+.mainBanner__title {
   width: 960px;
   height: 35px;
   color: var(--white);
+}
+
+.userFormBanner {
+  width: calc(var(--num-500) * 26);
+  height: calc(var(--num-800) + var(--num-1000));
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.userFormBanner__title {
+  color: var(--black);
+}
+
+.userFormBody {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(var(--num-1000) * 4);
+  gap: var(--num-200);
+}
+
+.loginButtonContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.loginButtonCaption {
+  color: var(--black);
+  margin-top: var(--num-200);
+}
+.loginButtonCaption__link {
+  color: var(--primary);
+  text-underline: none;
 }
 
 body {

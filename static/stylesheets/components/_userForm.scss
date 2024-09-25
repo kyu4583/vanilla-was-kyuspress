@@ -1,0 +1,42 @@
+.userFormBanner {
+  width: calc(var(--num-500) * 26); // 1040px
+  height: calc(var(--num-800) + var(--num-1000)); // 144px
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  &__title {
+    @extend .displayL;
+    color: var(--black);
+  }
+}
+
+.userFormBody {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(var(--num-1000) * 4); // 320px
+  gap: var(--num-200);
+}
+
+.loginButtonContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.loginButtonCaption {
+  @extend .bodyS;
+  color: var(--black);
+  margin-top: var(--num-200);
+
+  &__link {
+    @extend .boldS;
+    color: var(--primary);
+    text-underline: none;
+  }
+}
