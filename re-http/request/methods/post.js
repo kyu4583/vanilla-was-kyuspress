@@ -1,3 +1,1 @@
-export function executePost(req, socket){
-    
-}
+export function executePost(req, socket) {}

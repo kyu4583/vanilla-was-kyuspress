@@ -1,0 +1,27 @@
+.banner {
+  width: calc(var(--num-500) * 26); // 1040px
+  height: calc(var(--num-800) + var(--num-1000)); // 144px
+  background-color: var(--primary);
+  border-radius: var(--border-radius-default);
+  padding: var(--num-500);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--num-50);
+
+  &__subtitle {
+    @extend .boldR;
+    width: 960px;
+    height: 23px;
+    color: var(--gray100);
+    margin-bottom: var(--number-100);
+  }
+
+  &__title {
+    @extend .displayR;
+    width: 960px;
+    height: 35px;
+    color: var(--white);
+  }
+}

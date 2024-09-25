@@ -1,3 +1,1 @@
-export function executeDelete(req, socket){
-    
-}
+export function executeDelete(req, socket) {}

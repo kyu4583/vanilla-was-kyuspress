@@ -1,3 +1,1 @@
-export function executePatch(req, socket){
-    
-}
+export function executePatch(req, socket) {}

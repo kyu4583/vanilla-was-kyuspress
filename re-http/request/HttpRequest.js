@@ -37,15 +37,15 @@ export class HttpRequest {
     this.body = this.body.trim();
   }
 
-//   isRequestForStatic() {
-//     return this.destination.includes(".");
-//   }
+  //   isRequestForStatic() {
+  //     return this.destination.includes(".");
+  //   }
 
-//   getContentType() {
-//     if (this.isRequestForStatic) {
-//       const extension = this.destination.split(".").pop();
-//       return contentExtensions[extension];
-//     }
-//     return null;
-//   }
+  //   getContentType() {
+  //     if (this.isRequestForStatic) {
+  //       const extension = this.destination.split(".").pop();
+  //       return contentExtensions[extension];
+  //     }
+  //     return null;
+  //   }
 }

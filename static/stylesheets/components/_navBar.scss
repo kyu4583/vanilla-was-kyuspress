@@ -1,0 +1,16 @@
+.navBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: calc(var(--num-500) * 26); // 1040px
+  height: var(--num-800);
+  padding: 0;
+  box-sizing: border-box;
+  background-color: transparent;
+  border: none;
+
+  &__title {
+    @extend .boldR;
+    color: var(--black);
+  }
+}

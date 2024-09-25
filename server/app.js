@@ -45,3 +45,28 @@ const server = net.createServer((socket) => {
 server.listen(3000, () => {
   console.log("HTTP server running on port 3000");
 });
+
+// 엔드포인트 전역 컨텍스트 생성
+// 데코레이터 패턴이란? 기존에 있었던거에 추가적으로 뭔가를 덧붙이는 거
+// 그러면 Get라는 키워드를 붙은 애들은 엔드 포인트 전역 컨텍스트에 등록하면 되지 않을까?
+
+export const EndPointList = {
+  PUT: [],
+  GET: ["/test"],
+};
+
+// ..컨트롤러
+
+function getController() {
+  // 시작점에서 엔드포인트 전역 컨텍스트에 url을 추가하는 코드를 넣는다.
+}
+
+// 전역 컨텍스트에 등록
+
+// 요청이 들어와서 HttpRequest 객체가 만들어진다.
+// 그다음에 Express 처럼 생각할 경우 res
+// res.destination = '/test'
+
+// 전역 컨텍스트에서 destination에 해당되는게 있는지 찾는거죠
+// '/test.html' 이게 엔드포인트일 수도 있다.
+// 없으면 아 이건 리소스 요청이다.

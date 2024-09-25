@@ -1,3 +1,1 @@
-export function executeGet(req, isResource = false){
-    
-}
+export function executeGet(req, isResource = false) {}
