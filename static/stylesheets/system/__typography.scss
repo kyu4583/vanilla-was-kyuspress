@@ -1,0 +1,35 @@
+.displayL {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: 100%;
+}
+
+.displayR {
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-medium);
+  line-height: normal;
+}
+
+.boldR {
+  font-size: var(--font-size-r);
+  font-weight: var(--font-weight-medium);
+  line-height: 100%;
+}
+
+.boldS {
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-medium);
+  line-height: 100%;
+}
+
+.bodyR {
+  font-size: var(--font-size-r);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+}
+
+.bodyS {
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+}

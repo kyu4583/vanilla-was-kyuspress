@@ -1,0 +1,55 @@
+.buttonSmall {
+    @extend .boldS;
+    min-width: 4.6875rem; // 75px
+    height: var(--num-400);
+    border-radius: var(--border-radius-default);
+    padding: var(--num-100) var(--num-200);
+    gap: 0.625rem; // 10px
+    text-align: center;
+    cursor: pointer;
+  
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+  
+    &:hover {
+      background-color: var(--black);
+    }
+  
+    &:focus {
+      border: 0.0625rem solid var(--black);
+    }
+  
+    &:disabled {
+      background-color: var(--gray100);
+      cursor: not-allowed;
+    }
+  }
+  
+  .buttonLarge {
+    @extend .boldR;
+    width: 20rem; // 320px
+    height: var(--num-500);
+    border-radius: var(--border-radius-default);
+    padding: 0.625rem; // 10px
+    gap: 0.625rem; // 10px
+    text-align: center;
+    cursor: pointer;
+  
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+  
+    &:hover {
+      background-color: var(--black);
+    }
+  
+    &:focus {
+      border: 0.0625rem solid var(--black);
+    }
+  
+    &:disabled {
+      background-color: var(--gray100);
+      cursor: not-allowed;
+    }
+  }
