@@ -1,11 +1,20 @@
-const defaultSocketResponseHandler = (socket) => {
+import { HttpRequest } from "../re-http/request/HttpRequest";
+import { HttpResponse } from "../re-http/response/HttpResponse";
+import { HTTP_HEADERS } from "../re-http/constants/HEADERS";
+import { logger } from "../log/log";
+
+export const httpSocketHandler = (socket) => {
   socket.on("data", (data) => {
-    request = JSON.stringify(data.toString());
-    logger.info(request);
-    socket.write("HTTP/1.1 200 OK\r\n");
-    socket.write("\r\n");
-    socket.end();
+    const dataStr = data.toString();
+    const request = new HttpRequest(dataStr);
+    const response = new HttpResponse();
+    logger.info(dataStr);
+    requestHandle(request, response);
+    socket.write(response.toString());
+    if (
+      request.headers[HTTP_HEADERS.CONNECTION.toLowerCase()] !== "keep-alive"
+    ) {
+      socket.end();
+    }
   });
 };
-
-export { defaultSocketResponseHandler };

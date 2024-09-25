@@ -1,5 +1,5 @@
 import net from "net";
-import { initLogger } from "../log/log.js";
+import { initLogger } from "./log/log.js";
 const logger = initLogger();
 const server = net.createServer((socket) => {
   socket.on("data", (data) => {

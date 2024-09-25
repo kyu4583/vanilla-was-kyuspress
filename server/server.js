@@ -1,12 +1,30 @@
 import net from "net";
-function initServer(port, socketHandler, callback, ...callbackArgs) {
-  const server = net.createServer(socketHandler);
-  return new Promise((resolve) => {
-    server.listen(port, () => {
-      callback(...callbackArgs);
-      resolve(server);
-    });
-  });
-}
+import { httpSocketHandler } from "./socket";
 
-export { initServer };
+export class Server {
+  constructor() {
+    this.server = null;
+    this.socketHandler = httpSocketHandler;
+  }
+
+  defaultServerListeningCallback = (port, ...args) => {
+    console.log(`server listening on port ${port}...`);
+  };
+
+  initServer() {
+    if (this.server === null) {
+      this.server = net.createServer(this.socketHandler);
+      return this.server;
+    } else throw new Error(`Server instance already has server!`);
+  }
+
+  listen(
+    port,
+    callback = this.defaultServerListeningCallback,
+    ...callbackArgs
+  ) {
+    this.server.listen(port, () => {
+      callback(port, ...callbackArgs);
+    });
+  }
+}
