@@ -1,6 +1,5 @@
 import { initServer } from "../server/server.js";
-import { HttpRequest, HttpResponse } from "../http/http.js";
-import http from "http";
+import { HttpRequest } from "../http/HttpRequest.js";
 import { initLogger } from "../log/log.js";
 import fs from "fs";
 import path from "path";
@@ -12,6 +11,11 @@ describe("클라이언트가 서버에서 자원을 요청할 때,", () => {
     socket.on("data", (data) => {
       const request = new HttpRequest(data.toString());
       request.processMethod(socket);
+      socket.end();
+    });
+
+    socket.on("end", () => {
+      console.log("end socket");
     });
   };
 
@@ -19,13 +23,11 @@ describe("클라이언트가 서버에서 자원을 요청할 때,", () => {
     logger.info(`server listing 3000...`);
   };
 
-  beforeEach(async () => {
-    console.log("서버 열림");
+  beforeAll(async () => {
     server = await initServer(3000, socketHandler, serverListeningCallback);
   });
 
-  afterEach(async () => {
-    console.log("서버 닫힘");
+  afterAll(async () => {
     if (server) {
       await new Promise((resolve) => {
         server.close((err) => {
@@ -46,29 +48,11 @@ describe("클라이언트가 서버에서 자원을 요청할 때,", () => {
       "utf-8",
     );
 
-    await new Promise((resolve) => {
-      http.get("http://localhost:3000/sample.html", async (res) => {
-        let data = "";
-
-        // 데이터를 조각으로 받음
-        res.on("data", (chunk) => {
-          data += chunk;
-        });
-
-        // 응답이 끝났을 때 JSON 파싱
-        res.on("end", () => {
-          try {
-            console.log(data);
-            expect(res.statusCode).toBe(200);
-            expect(res.headers["content-type"]).toBe("text/html");
-            expect(data).toEqual(index);
-            resolve();
-          } catch (error) {
-            console.error("Error parsing JSON:", error);
-          }
-        });
-      });
-    });
+    const res = await fetch("http://localhost:3000/sample.html");
+    const html = await res.text();
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("text/html");
+    expect(html).toEqual(index);
   });
 
   it("user/form.html 자원을 요청하면 해당 html 파일에 대한 데이터를 HTTP 응답으로 반환한다.", async () => {
@@ -77,42 +61,10 @@ describe("클라이언트가 서버에서 자원을 요청할 때,", () => {
       "utf-8",
     );
 
-    await new Promise((resolve) => {
-      http.get("http://localhost:3000/user/form.html", async (res) => {
-        let data = "";
-
-        // 데이터를 조각으로 받음
-        res.on("data", (chunk) => {
-          data += chunk;
-        });
-
-        // 응답이 끝났을 때 JSON 파싱
-        res.on("end", () => {
-          try {
-            console.log(data);
-            expect(res.statusCode).toBe(200);
-            expect(res.headers["content-type"]).toBe("text/html");
-            expect(data).toEqual(index);
-            resolve();
-          } catch (error) {
-            console.error("Error parsing JSON:", error);
-          }
-        });
-      });
-    });
+    const res = await fetch("http://localhost:3000/user/form.html");
+    const html = await res.text();
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("text/html");
+    expect(html).toEqual(index);
   });
 });
-
-//   테스트 예정
-//   test("favicon GET 요청 응답 테스트", () => {
-//     let favicon = "";
-//     if (fs.existsSync("../static/favicon.ico")) {
-//       favicon = fs.readFileSync("../static/favicon.ico");
-//     }
-
-//     http.get("http://localhost:3000/favicon.ico", (res) => {
-//       expect(res.statusCode).toBe(200);
-//       expect(res.headers["content-type"]).toBe("image/x-icon");
-//       expect(res.data).toBe(favicon);
-//     });
-//   });

@@ -1,7 +1,7 @@
-import { HttpResponse } from "../http";
-import { httpResponseHeaders } from "../httpResponseHeaders";
+import { HttpResponse } from "../HttpResponse";
 import fs from "fs";
 import path from "path";
+
 export const executeHttpMethod = {
   GET: (destination) => {
     const data = fs.readFileSync(
