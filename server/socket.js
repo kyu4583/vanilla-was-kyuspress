@@ -9,7 +9,6 @@ export const httpSocketHandler = (socket) => {
     const request = new HttpRequest(dataStr);
     const response = new HttpResponse();
     logger.info(dataStr);
-    console.log(request);
     // requestHandle(request, response);
     // socket.write(response.toString());
     if (
