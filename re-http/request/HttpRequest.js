@@ -1,4 +1,6 @@
+import { validateHttpRequest } from "./httpRequestValidator.js";
 import { parseQueryStringToJSON } from "./queryValidator.js";
+
 export class HttpRequest {
   constructor(reqString) {
     this.rawRequest = reqString;
@@ -12,27 +14,27 @@ export class HttpRequest {
   }
 
   parse() {
+    if (!validateHttpRequest(this.rawRequest)) {
+      throw new Error("Invalid HTTP request");
+    }
+
     const [requestLine, ...rest] = this.rawRequest.split("\r\n");
-
     const [method, resourcePath, version] = requestLine.split(" ");
-
     const [destination, queryStr] = resourcePath.split("?");
 
     this.query = parseQueryStringToJSON(queryStr);
-
     this.method = method;
     this.destination = destination;
     this.version = version.split("/")[1].trim();
 
-    this.hasBody = false;
-
+    let isBody = false;
     for (const line of rest) {
       if (line === "") {
-        this.hasBody = true;
+        isBody = true;
         continue;
       }
 
-      if (!this.hasBody) {
+      if (!isBody) {
         const [key, value] = line.split(":").map((x) => x.trim());
         this.headers[key.toLowerCase()] = value;
       } else {
@@ -42,12 +44,3 @@ export class HttpRequest {
     this.body = this.body.trim();
   }
 }
-
-// // 테스트용 예시
-// try {
-//   const queryStr = "test=123&example=456&hello=world";
-//   const parsedQuery = parseQueryStringToJSON(queryStr);
-//   console.log(parsedQuery);
-// } catch (error) {
-//   console.error(error.message);
-// }
