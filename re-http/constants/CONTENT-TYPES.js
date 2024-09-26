@@ -13,6 +13,20 @@ export const CONTENT_EXTENTSIONS = Object.freeze({
   jpg: CONTENT_TYPES.IMAGE_JPG,
   jpeg: CONTENT_TYPES.IMAGE_JPG,
   ico: CONTENT_TYPES.IMAGE_ICO,
-  html: CONTENT_TYPES.TEXT_HTML,
+  js: CONTENT_TYPES.TEXT_JAVASCRIPT,
   css: CONTENT_TYPES.TEXT_CSS,
+});
+
+const FORMATS = Object.freeze({
+  UTF_8: "utf-8",
+});
+
+export const EXTENSION_FILE_FORMATS = Object.freeze({
+  html: FORMATS.UTF_8,
+  png: null,
+  jpg: null,
+  jpeg: null,
+  ico: null,
+  js: FORMATS.UTF_8,
+  css: FORMATS.UTF_8,
 });

@@ -2,6 +2,7 @@ import { HTTP_HEADERS } from "../constants/HEADERS.js";
 export class HttpResponse {
   constructor() {
     this.headers = {};
+    this.body = null;
   }
 
   setVersion(version) {

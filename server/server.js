@@ -1,6 +1,6 @@
 import net from "net";
 import { httpSocketHandler } from "./socket.js";
-
+import { staticRouter } from "../static-router/StaticRouter.js";
 export class Server {
   constructor() {
     this.server = null;
@@ -26,5 +26,9 @@ export class Server {
     this.server.listen(port, () => {
       callback(port, ...callbackArgs);
     });
+  }
+
+  static(path) {
+    staticRouter.setPath(path);
   }
 }

@@ -7,6 +7,7 @@ export class HttpRequest {
     this.method = "";
     this.query = {};
     this.destination = "";
+    this.extension = null;
     this.version = "";
     this.headers = {};
     this.body = "";
@@ -22,6 +23,9 @@ export class HttpRequest {
     const [method, resourcePath, version] = requestLine.split(" ");
     const [destination, queryStr] = resourcePath.split("?");
 
+    this.extension = destination.includes(".")
+      ? destination.split(".").pop()
+      : null;
     this.query = parseQueryStringToJSON(queryStr);
     this.method = method;
     this.destination = destination;

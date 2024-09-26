@@ -1,5 +1,6 @@
 import { Server } from "./server/server.js";
 const app = new Server();
+app.static("static");
 app.initServer();
 app.listen(3000);
 
