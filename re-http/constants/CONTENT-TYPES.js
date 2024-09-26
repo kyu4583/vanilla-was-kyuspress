@@ -1,4 +1,5 @@
 export const CONTENT_TYPES = Object.freeze({
+  TEXT_PLAIN: "text/plain",
   TEXT_HTML: "text/html",
   TEXT_CSS: "text/css",
   TEXT_JAVASCRIPT: "text/javascript",
