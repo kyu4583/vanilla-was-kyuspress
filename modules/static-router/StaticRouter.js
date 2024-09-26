@@ -1,10 +1,10 @@
 import fs from "fs";
 import path from "path";
-import { EXTENSION_FILE_FORMATS } from "../re-http/constants/CONTENT-TYPES.js";
+import { EXTENSION_FILE_FORMATS } from "../http/constants/CONTENT-TYPES.js";
 import { __dirname } from "../../path.js";
-import { HTTP_HEADERS } from "../re-http/constants/HEADERS.js";
-import { STATUS_CODES } from "../re-http/constants/status/STATUS-CODES.js";
-import { CONTENT_EXTENTSIONS } from "../re-http/constants/CONTENT-TYPES.js";
+import { HTTP_HEADERS } from "../http/constants/HEADERS.js";
+import { STATUS_CODES } from "../http/constants/status/STATUS-CODES.js";
+import { CONTENT_EXTENTSIONS } from "../http/constants/CONTENT-TYPES.js";
 
 class StaticRouter {
   constructor() {

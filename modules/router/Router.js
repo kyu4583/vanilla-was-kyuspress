@@ -1,9 +1,9 @@
-import { HTTP_METHODS } from "../re-http/constants/METHODS.js";
+import { HTTP_METHODS } from "../http/constants/METHODS.js";
 import pathModule from "path";
 import { routerMap } from "./RouterMap.js";
-import { STATUS_CODES } from "../re-http/constants/status/STATUS-CODES.js";
-import { HTTP_HEADERS } from "../re-http/constants/HEADERS.js";
-import { CONTENT_TYPES } from "../re-http/constants/CONTENT-TYPES.js";
+import { STATUS_CODES } from "../http/constants/status/STATUS-CODES.js";
+import { HTTP_HEADERS } from "../http/constants/HEADERS.js";
+import { CONTENT_TYPES } from "../http/constants/CONTENT-TYPES.js";
 
 export class Router {
   constructor(parentPath) {

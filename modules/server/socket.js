@@ -1,8 +1,8 @@
-import { HttpRequest } from "../re-http/request/HttpRequest.js";
-import { HttpResponse } from "../re-http/response/HttpResponse.js";
-import { HTTP_HEADERS } from "../re-http/constants/HEADERS.js";
-import { STATUS_CODES } from "../re-http/constants/status/STATUS-CODES.js";
-import { CONTENT_TYPES } from "../re-http/constants/CONTENT-TYPES.js";
+import { HttpRequest } from "../http/request/HttpRequest.js";
+import { HttpResponse } from "../http/response/HttpResponse.js";
+import { HTTP_HEADERS } from "../http/constants/HEADERS.js";
+import { STATUS_CODES } from "../http/constants/status/STATUS-CODES.js";
+import { CONTENT_TYPES } from "../http/constants/CONTENT-TYPES.js";
 import { logger } from "../log/log.js";
 import { staticRouter } from "../static-router/StaticRouter.js";
 import { routerMap } from "../router/RouterMap.js";
@@ -22,9 +22,6 @@ export const httpSocketHandler = (socket) => {
     }
 
     if (response.body === null) {
-      console.log("test");
-      console.log(routerMap);
-      console.log(request.destination);
       if (routerMap.has(request.destination)) {
         const router = routerMap.get(request.destination);
         router.route(request, response);
