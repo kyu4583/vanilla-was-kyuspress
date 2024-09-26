@@ -20,11 +20,11 @@ export class HttpResponse {
     return this;
   }
 
-  setBody(body) {
+  setBody(body, format = "utf8") {
     this.body = body;
     this.setHeader(
       HTTP_HEADERS.CONTENT_LENGTH,
-      Buffer.byteLength(body, "utf8"),
+      Buffer.byteLength(body, format),
     );
     return this;
   }
