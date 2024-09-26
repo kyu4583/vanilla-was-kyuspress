@@ -1,6 +1,6 @@
 import winston from "winston";
 import path from "path";
-import { __filename, __dirname } from "../path.js";
+import { __filename, __dirname } from "../../path.js";
 
 function initLogger(usage = "dev") {
   const logger = winston.createLogger({

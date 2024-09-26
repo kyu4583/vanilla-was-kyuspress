@@ -31,4 +31,8 @@ export class Server {
   static(path) {
     staticRouter.setPath(path);
   }
+
+  // addRouter(router){
+  //   this.routerMap.set(router)
+  // }
 }

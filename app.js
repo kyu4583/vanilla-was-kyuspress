@@ -1,4 +1,13 @@
-import { Server } from "./server/server.js";
+import { Server } from "./modules/server/server.js";
+import { Router } from "./modules/router/Router.js";
+
+export const userRouter = new Router("/user");
+
+userRouter.get("/create", (req, res) => {
+  const { userId, password, name } = req.query;
+  console.log(userId);
+});
+
 const app = new Server();
 app.static("static");
 app.initServer();
