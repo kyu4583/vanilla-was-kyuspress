@@ -40,3 +40,10 @@
     text-underline: none;
   }
 }
+
+.signupForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--num-500);
+}

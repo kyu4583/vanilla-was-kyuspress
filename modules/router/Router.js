@@ -30,7 +30,7 @@ export class Router {
   }
 
   handleRequest(method, path, handler) {
-    const fullPath = pathModule.join(this.parentPath, path);
+    const fullPath = pathModule.posix.join(this.parentPath, path);
     if (!this.paths.has(path)) this.paths.set(fullPath, new Map());
     const pathMap = this.paths.get(fullPath);
     pathMap.set(method, handler);
