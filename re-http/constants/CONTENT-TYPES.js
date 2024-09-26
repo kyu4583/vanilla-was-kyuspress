@@ -8,11 +8,11 @@ export const CONTENT_TYPES = Object.freeze({
 });
 
 export const CONTENT_EXTENTSIONS = Object.freeze({
-  html: contentTypes.TEXT_HTML,
-  png: contentTypes.IMAGE_PNG,
-  jpg: contentTypes.IMAGE_JPG,
-  jpeg: contentTypes.IMAGE_JPG,
-  ico: contentTypes.IMAGE_ICO,
-  html: contentTypes.TEXT_HTML,
-  css: contentTypes.TEXT_CSS,
+  html: CONTENT_TYPES.TEXT_HTML,
+  png: CONTENT_TYPES.IMAGE_PNG,
+  jpg: CONTENT_TYPES.IMAGE_JPG,
+  jpeg: CONTENT_TYPES.IMAGE_JPG,
+  ico: CONTENT_TYPES.IMAGE_ICO,
+  html: CONTENT_TYPES.TEXT_HTML,
+  css: CONTENT_TYPES.TEXT_CSS,
 });

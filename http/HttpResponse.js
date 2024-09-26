@@ -1,4 +1,4 @@
-import { httpResponseHeaders } from "./httpResponseHeaders";
+import { httpResponseHeaders } from "./httpResponseHeaders.js";
 export class HttpResponse {
   constructor() {
     this.headers = {};

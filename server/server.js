@@ -1,5 +1,5 @@
 import net from "net";
-import { httpSocketHandler } from "./socket";
+import { httpSocketHandler } from "./socket.js";
 
 export class Server {
   constructor() {

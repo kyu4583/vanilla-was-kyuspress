@@ -1,6 +1,6 @@
-import { executeHttpMethod } from "./methods/methods";
-import { httpResponseHeaders } from "./httpResponseHeaders";
-import { contentExtensions } from "./headers/content-types/contentTypes";
+import { executeHttpMethod } from "./methods/methods.js";
+import { httpResponseHeaders } from "./httpResponseHeaders.js";
+import { contentExtensions } from "./headers/content-types/contentTypes.js";
 export class HttpRequest {
   constructor(reqString) {
     this.rawRequest = reqString;

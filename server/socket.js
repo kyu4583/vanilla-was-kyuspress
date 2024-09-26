@@ -1,7 +1,7 @@
-import { HttpRequest } from "../re-http/request/HttpRequest";
-import { HttpResponse } from "../re-http/response/HttpResponse";
-import { HTTP_HEADERS } from "../re-http/constants/HEADERS";
-import { logger } from "../log/log";
+import { HttpRequest } from "../re-http/request/HttpRequest.js";
+import { HttpResponse } from "../re-http/response/HttpResponse.js";
+import { HTTP_HEADERS } from "../re-http/constants/HEADERS.js";
+import { logger } from "../log/log.js";
 
 export const httpSocketHandler = (socket) => {
   socket.on("data", (data) => {
@@ -9,9 +9,11 @@ export const httpSocketHandler = (socket) => {
     const request = new HttpRequest(dataStr);
     const response = new HttpResponse();
     logger.info(dataStr);
-    requestHandle(request, response);
-    socket.write(response.toString());
+    console.log(request);
+    // requestHandle(request, response);
+    // socket.write(response.toString());
     if (
+      request.headers[HTTP_HEADERS.CONNECTION.toLowerCase()] === undefined ||
       request.headers[HTTP_HEADERS.CONNECTION.toLowerCase()] !== "keep-alive"
     ) {
       socket.end();

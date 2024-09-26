@@ -1,4 +1,4 @@
-import { httpResponseHeaders } from "./httpResponseHeaders";
+import { HTTP_HEADERS } from "../constants/HEADERS.js";
 export class HttpResponse {
   constructor() {
     this.headers = {};
@@ -22,7 +22,7 @@ export class HttpResponse {
   setBody(body) {
     this.body = body;
     this.setHeader(
-      httpResponseHeaders.CONTENT_LENGTH,
+      HTTP_HEADERS.CONTENT_LENGTH,
       Buffer.byteLength(body, "utf8"),
     );
     return this;

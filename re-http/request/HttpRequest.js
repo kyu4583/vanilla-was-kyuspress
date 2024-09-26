@@ -6,6 +6,7 @@ export class HttpRequest {
     this.version = "";
     this.headers = {};
     this.body = "";
+    this.query = {};
     this.parse();
   }
 
@@ -18,34 +19,21 @@ export class HttpRequest {
     this.destination = destination;
     this.version = version.split("/")[1].trim();
 
-    let isBody = false;
+    this.hasBody = false;
 
     for (const line of rest) {
       if (line === "") {
-        isBody = true;
+        this.hasBody = true;
         continue;
       }
 
-      if (!isBody) {
+      if (!this.hasBody) {
         const [key, value] = line.split(":").map((x) => x.trim());
         this.headers[key.toLowerCase()] = value;
       } else {
         this.body += line + "\r\n";
       }
     }
-
     this.body = this.body.trim();
   }
-
-  //   isRequestForStatic() {
-  //     return this.destination.includes(".");
-  //   }
-
-  //   getContentType() {
-  //     if (this.isRequestForStatic) {
-  //       const extension = this.destination.split(".").pop();
-  //       return contentExtensions[extension];
-  //     }
-  //     return null;
-  //   }
 }
