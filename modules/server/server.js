@@ -1,10 +1,14 @@
 import net from "net";
-import { httpSocketHandler } from "./socket.js";
-import { staticRouter } from "../static-router/StaticRouter.js";
+import { createHttpSocketHandler } from "./socket.js";
+import { StaticRouter } from "../static-router/StaticRouter.js";
+import { RouterMap } from "../router/RouterMap.js";
+
 export class Server {
   constructor() {
     this.server = null;
-    this.socketHandler = httpSocketHandler;
+    this.routerMap = new RouterMap();
+    this.staticRouter = new StaticRouter();
+    this.socketHandler = createHttpSocketHandler(this);
   }
 
   defaultServerListeningCallback = (port, ...args) => {
@@ -28,11 +32,11 @@ export class Server {
     });
   }
 
-  static(path) {
-    staticRouter.setPath(path);
+  addRouter(router) {
+    this.routerMap.addRouter(router);
   }
 
-  // addRouter(router){
-  //   this.routerMap.set(router)
-  // }
+  setStaticPath(path) {
+    this.staticRouter.setPath(path);
+  }
 }

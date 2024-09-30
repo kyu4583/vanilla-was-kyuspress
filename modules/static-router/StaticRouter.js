@@ -1,12 +1,12 @@
 import fs from "fs";
 import path from "path";
 import { EXTENSION_FILE_FORMATS } from "../http/constants/CONTENT-TYPES.js";
-import { __dirname } from "../../path.js";
+import projectRoot from "../../config/projectRootPath.js";
 import { HTTP_HEADERS } from "../http/constants/HEADERS.js";
 import { STATUS_CODES } from "../http/constants/status/STATUS-CODES.js";
 import { CONTENT_EXTENTSIONS } from "../http/constants/CONTENT-TYPES.js";
 
-class StaticRouter {
+export class StaticRouter {
   constructor() {
     this.path = null;
   }
@@ -22,12 +22,12 @@ class StaticRouter {
       let data;
       if (request.extension === "html")
         data = fs.readFileSync(
-          path.join(__dirname, this.path, "views", request.destination),
+          path.join(projectRoot, this.path, "views", request.destination),
           { encoding: EXTENSION_FILE_FORMATS[request.extension] },
         );
       else
         data = fs.readFileSync(
-          path.join(__dirname, this.path, request.destination),
+          path.join(projectRoot, this.path, request.destination),
           { encoding: EXTENSION_FILE_FORMATS[request.extension] },
         );
       response
@@ -50,5 +50,3 @@ class StaticRouter {
     }
   }
 }
-
-export const staticRouter = new StaticRouter();
