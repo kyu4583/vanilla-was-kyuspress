@@ -6,10 +6,15 @@ async function submitForm(event) {
   const password = document.getElementById("password").value;
   const userId = email.split("@")[0];
 
-  const queryString = `/user/create?userId=${encodeURIComponent(userId)}&password=${encodeURIComponent(password)}&name=${encodeURIComponent(nickname)}&email=${encodeURIComponent(email)}`;
-
   try {
-    const response = await fetch(queryString);
+    const response = await fetch(`/user/create`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: `userId=${userId}&password=${password}&name=${nickname}&email=${email}`,
+    });
+
     if (response.ok) {
       console.log("회원가입 성공");
 

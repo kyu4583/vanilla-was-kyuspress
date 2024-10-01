@@ -38,6 +38,10 @@ export class Router {
     this.handleRequest(HTTP_METHODS.GET, path, handler);
   }
 
+  post(path, handler) {
+    this.handleRequest(HTTP_METHODS.POST, path, handler);
+  }
+
   route(req, res) {
     const { method, destination: fullDest } = req;
     const dest = fullDest.replace(this.domainPath, "");
