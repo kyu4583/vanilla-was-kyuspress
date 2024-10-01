@@ -6,6 +6,7 @@ export const CONTENT_TYPES = Object.freeze({
   IMAGE_ICO: "image/x-icon",
   IMAGE_PNG: "image/png",
   IMAGE_JPG: "image/jpeg",
+  URL_ENCODED: "application/x-www-form-urlencoded",
 });
 
 export const CONTENT_EXTENTSIONS = Object.freeze({
