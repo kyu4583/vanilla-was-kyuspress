@@ -37,10 +37,10 @@ export function createHttpSocketHandler(server) {
       }
 
       socket.write(response.toString());
-
+      const connectionHeader = request.headers[HTTP_HEADERS.CONNECTION.toLowerCase()];
       if (
-        request.headers[HTTP_HEADERS.CONNECTION.toLowerCase()] === undefined ||
-        request.headers[HTTP_HEADERS.CONNECTION.toLowerCase()] !== "keep-alive"
+        !connectionHeader ||
+        connectionHeader !== "keep-alive"
       ) {
         socket.end();
       } else {
