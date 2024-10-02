@@ -14,17 +14,18 @@ export class Router {
     this.middlewares.push(middleware);
   }
 
-  // 그대로 가져온 거
-  executeMiddlewares(req, res, middlewares, finalHandler) {
-    const next = () => {
-      if (middlewares.length === 0) {
-        finalHandler(req, res);
-        return;
-      }
-      const middleware = middlewares.shift();
-      middleware(req, res, next);
-    };
-    next();
+  async executeMiddlewares(req, res, middlewares, finalHandler) {
+    for (let i = 0; i < middlewares.length; i++) {
+      const middleware = middlewares[i];
+      let nextCalled = false;
+
+      await middleware(req, res, () => {
+        nextCalled = true;
+      });
+
+      if (!nextCalled) return;
+    }
+    await finalHandler(req, res);
   }
 
   handleRequest(method, dest, handler) {
@@ -42,13 +43,13 @@ export class Router {
     this.handleRequest(HTTP_METHODS.POST, path, handler);
   }
 
-  route(req, res) {
-    const { method, destination: fullDest } = req;
+  async route(req, res) {
+    const {method, destination: fullDest} = req;
     const dest = fullDest.replace(this.domainPath, "");
 
     if (this.apis[dest] && this.apis[dest][method]) {
       const handler = this.apis[dest][method];
-      this.executeMiddlewares(req, res, [...this.middlewares], handler);
+      await this.executeMiddlewares(req, res, [...this.middlewares], handler);
     } else {
       res
         .setResponseCode(STATUS_CODES[404])
