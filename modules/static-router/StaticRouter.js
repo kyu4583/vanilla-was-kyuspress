@@ -1,4 +1,4 @@
-import fs from "fs";
+import fs from "fs/promises";
 import path from "path";
 import { EXTENSION_FILE_FORMATS } from "../http/constants/CONTENT-TYPES.js";
 import projectRoot from "../../config/projectRootPath.js";
@@ -16,17 +16,17 @@ export class StaticRouter {
     else throw new Error(`path argument is not string type`);
   }
 
-  getResource(request, response) {
+  async getResource(request, response) {
     if (this.path === null) throw new Error(`path is not configured`);
     try {
       let data;
       if (request.extension === "html")
-        data = fs.readFileSync(
+        data = await fs.readFile(
           path.join(projectRoot, this.path, "views", request.destination),
           { encoding: EXTENSION_FILE_FORMATS[request.extension] },
         );
       else
-        data = fs.readFileSync(
+        data = await fs.readFile(
           path.join(projectRoot, this.path, request.destination),
           { encoding: EXTENSION_FILE_FORMATS[request.extension] },
         );
@@ -36,13 +36,8 @@ export class StaticRouter {
           CONTENT_EXTENTSIONS[request.extension],
         )
         .setResponseCode(STATUS_CODES[200]);
-      if (
-        request.extension === "ico" ||
-        request.extension === "jpg" ||
-        request.extension === "jpeg"
-      )
-        response.setBody(data.toString("base64"), null);
-      else response.setBody(data);
+
+      response.setBody(data);
     } catch (err) {
       console.error(err);
       response.setBody(null);

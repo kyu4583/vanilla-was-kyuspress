@@ -11,7 +11,7 @@ export function createHttpSocketHandler(server) {
     const routerMap = server.routerMap;
     const staticRouter = server.staticRouter;
 
-    socket.on("data", (data) => {
+    socket.on("data", async (data) => {
       const dataStr = data.toString();
       console.log(dataStr);
       const request = new HttpRequest(dataStr);
@@ -19,7 +19,7 @@ export function createHttpSocketHandler(server) {
 
       if (request.extension) {
         try {
-          staticRouter.getResource(request, response);
+          await staticRouter.getResource(request, response);
         } catch {
           console.error("리소스 가져오기 실패");
         }
@@ -28,7 +28,7 @@ export function createHttpSocketHandler(server) {
       if (response.body === null) {
         if (routerMap.has(request.destination)) {
           const router = routerMap.get(request.destination);
-          router.route(request, response);
+          await router.route(request, response);
         } else {
           response
             .setResponseCode(STATUS_CODES[404])
