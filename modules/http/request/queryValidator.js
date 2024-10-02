@@ -1,25 +1,22 @@
 export function parseQueryStringToJSON(queryStr) {
   if (!queryStr || typeof queryStr !== "string") return {};
 
-  const queryObject = {};
-
-  queryStr.split("&").forEach((q) => {
+  return queryStr.split("&").reduce((queryObject, q) => {
     const [key, value] = q.split("=");
 
-    if (key === undefined || key === "" || key === null) {
+    if (!key) {
       throw new Error(
-        `Invalid query parameter: Key is missing or empty in '${q}'`,
+        `Invalid query parameter: Key is missing or empty in '${q}'`
       );
     }
 
-    if (value === undefined || value === "" || value === null) {
+    if (!value) {
       throw new Error(
-        `Invalid query parameter: Value is missing or empty for key '${key}'`,
+        `Invalid query parameter: Value is missing or empty for key '${key}'`
       );
     }
 
     queryObject[key.trim()] = value.trim();
-  });
-
-  return queryObject;
+    return queryObject;
+  }, {});
 }
