@@ -48,7 +48,5 @@ export function validateHttpRequest(rawRequest) {
   }
 
   const httpVersion = version.split("/")[1];
-  if (!HTTP_VERSIONS[httpVersion]) return false;
-
-  return true;
+  return HTTP_VERSIONS.includes(parseFloat(httpVersion));
 }

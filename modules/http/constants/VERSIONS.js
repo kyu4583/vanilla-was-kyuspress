@@ -1,5 +1,1 @@
-export const HTTP_VERSIONS = Object.freeze({
-  "1.0": true,
-  1.1: true,
-  "2.0": true,
-});
+export const HTTP_VERSIONS = [ 1.0, 1.1, 2.0 ];
