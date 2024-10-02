@@ -3,6 +3,10 @@ import { createHttpSocketHandler } from "./socket.js";
 import { StaticRouter } from "../static-router/StaticRouter.js";
 import { RouterMap } from "../router/RouterMap.js";
 
+const defaultServerListeningCallback = (port) => {
+  console.log(`server listening on port ${port}...`);
+};
+
 export class Server {
   constructor() {
     this.server = null;
@@ -10,10 +14,6 @@ export class Server {
     this.staticRouter = new StaticRouter();
     this.socketHandler = createHttpSocketHandler(this);
   }
-
-  defaultServerListeningCallback = (port, ...args) => {
-    console.log(`server listening on port ${port}...`);
-  };
 
   initServer() {
     if (this.server === null) {
@@ -24,7 +24,7 @@ export class Server {
 
   listen(
     port,
-    callback = this.defaultServerListeningCallback,
+    callback = defaultServerListeningCallback,
     ...callbackArgs
   ) {
     this.server.listen(port, () => {
