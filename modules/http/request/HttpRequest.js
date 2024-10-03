@@ -15,9 +15,7 @@ export class HttpRequest {
   }
 
   parse() {
-    if (!validateHttpRequest(this.rawRequest)) {
-      throw new Error("Invalid HTTP request");
-    }
+    validateHttpRequest(this.rawRequest);
 
     const [requestLine, ...rest] = this.rawRequest.split("\r\n");
     const [method, resourcePath, version] = requestLine.split(" ");

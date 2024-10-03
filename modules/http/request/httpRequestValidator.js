@@ -3,27 +3,30 @@ import { HTTP_VERSIONS } from "../constants/VERSIONS.js";
 import { HTTP_HEADERS } from "../constants/HEADERS.js";
 
 export function validateHttpRequest(rawRequest) {
+  const { requestLine, headerLines, body } = formatRequest(rawRequest);
+  const httpVersion = requestLine.split(" ")[2].split("/")[1];
+
+  if (!validateRequestLine(requestLine)) throw new Error("Invalid request line");
+  if (!validateHttpVersion(httpVersion)) throw new Error("Invalid HTTP version");
+  if (!validateHeaders(headerLines)) throw new Error("Invalid headers");
+
+  const headers = parseHeaders(headerLines);
+  const method = requestLine.split(" ")[0];
+  const contentLength = parseInt(headers[HTTP_HEADERS.CONTENT_LENGTH]);
+
+  if (!isHasHostHeader(headers)) throw new Error("Host header is required");
+  if (requiresContentLength(method) && !validateContentLength(contentLength, body)) throw new Error("Invalid content length");
+
+  return true;
+}
+
+function formatRequest(rawRequest) {
   const lines = rawRequest.split("\r\n");
+  const requestLine = lines[0];
+  const headerLines = lines.slice(1).slice(0, lines.indexOf("") - 1);
+  const body = lines.slice(lines.indexOf("") + 1).join("\r\n");
 
-  // 요청 라인과 헤더가 최소 2줄 이상이어야 함
-  if (lines.length < 2) return false;
-
-  // 요청 라인 검증
-  if (!validateRequestLine(lines[0])) return false;
-
-  // 헤더 검증
-  const { hasHost, contentLength } = validateHeaders(lines.slice(1));
-  if (!hasHost) return false;
-
-  // Content-Length가 필요한 경우, 잘 설정되어 있는지 검증
-  const method = lines[0].split(" ")[0];
-  if (requiresContentLength(method) && !validateContentLength(contentLength, lines)) {
-    return false;
-  }
-
-  // HTTP 버전 검증
-  const version = lines[0].split(" ")[2];
-  return validateHttpVersion(version);
+  return { requestLine, headerLines, body };
 }
 
 function validateRequestLine(requestLine) {
@@ -36,37 +39,23 @@ function validateRequestLine(requestLine) {
 }
 
 function validateHeaders(headerLines) {
-  let isBody = false;
-  let hasHost = false;
-  let contentLength = -1;
-  const validForm = /^[\w-]+:\s*.+$/;
+  const validForm = /^[\w-]+: .+$/;
+  headerLines.forEach((line) => {
+    if (!validForm.test(line)) return false;
+  });
+  return true;
+}
 
-  for (const line of headerLines) {
-    if (line === "") {
-      isBody = true;
-      continue;
-    }
+function parseHeaders(headerLines) {
+  return headerLines.reduce((acc, line) => {
+    const [key, value] = line.split(":");
+    acc[key.toLowerCase()] = value.trim();
+    return acc;
+  }, {});
+}
 
-    if (!isBody) {
-      if (!validForm.test(line)) return { hasHost: false, contentLength: -1 };
-      const [key, value] = line.split(":");
-      const trimmedKey = key.trim().toLowerCase();
-      const trimmedValue = value.trim();
-
-      switch (trimmedKey) {
-        case HTTP_HEADERS.HOST.toLowerCase():
-          hasHost = true;
-          break;
-        case HTTP_HEADERS.CONTENT_LENGTH.toLowerCase():
-          contentLength = parseInt(trimmedValue);
-          break;
-        default:
-          break;
-      }
-    }
-  }
-
-  return { hasHost, contentLength };
+function isHasHostHeader(headers) {
+  return headers[HTTP_HEADERS.HOST]? true : false;
 }
 
 function requiresContentLength(method) {
@@ -74,16 +63,15 @@ function requiresContentLength(method) {
   return requiringMethods.includes(method);
 }
 
-function validateContentLength(contentLength, lines) {
-  if (contentLength === -1) return false;
-  const bodyLength = lines
-    .slice(lines.indexOf("") + 1)
-    .join("\r\n")
-    .trim().length;
-  return contentLength === bodyLength;
+function validateContentLength(contentLength, body) {
+  const actualBodyLength = getByteLength(body);
+  return contentLength === actualBodyLength;
 }
 
-function validateHttpVersion(versionString) {
-  const httpVersion = versionString.split("/")[1];
+function getByteLength(str) {
+  return new Blob([str]).size;
+}
+
+function validateHttpVersion(httpVersion) {
   return HTTP_VERSIONS.includes(parseFloat(httpVersion));
 }
