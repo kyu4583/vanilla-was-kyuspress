@@ -6,13 +6,19 @@ const contentParsers = {
 
 function urlEncodedContentParser(req) {
   const body = req.body;
-  const pairs = body.split("&");
+  const decodedBody = decodeURIEncoded(body);
+  const pairs = decodedBody.split("&");
   const result = {};
-  pairs.forEach((pair) => {
+  pairs.reduce((acc, pair) => {
     const [key, value] = pair.split("=");
-    result[key] = value;
-  });
+    acc[key] = value;
+    return acc;
+  }, result);
   return result;
+  
+  function decodeURIEncoded(str) {
+    return decodeURIComponent(str.replaceAll("+", "%20"));
+  }
 }
 
 export function parseContent(req) {

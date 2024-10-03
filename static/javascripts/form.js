@@ -12,7 +12,7 @@ async function submitForm(event) {
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: `userId=${userId}&password=${password}&name=${nickname}&email=${email}`,
+      body: encodeFormData({ userId, password, name: nickname, email }),
     });
 
     if (response.ok) {
@@ -27,6 +27,11 @@ async function submitForm(event) {
   } catch (error) {
     console.error("오류 발생:", error);
   }
+}
+
+function encodeFormData(data) {
+  return Object.keys(data).map((key) =>
+    `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`).join("&");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
