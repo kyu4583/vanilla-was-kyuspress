@@ -7,6 +7,7 @@ async function submitForm(event) {
   const userId = email.split("@")[0];
 
   try {
+    // TODO: ajax로 직접 전송 -> form에서 요청을 직접 보내도록 시도
     const response = await fetch(`/user/create`, {
       method: "POST",
       headers: {
