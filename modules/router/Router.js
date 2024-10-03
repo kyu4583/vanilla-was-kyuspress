@@ -17,13 +17,12 @@ export class Router {
   async executeMiddlewares(req, res, middlewares, finalHandler) {
     for (let i = 0; i < middlewares.length; i++) {
       const middleware = middlewares[i];
-      let nextCalled = false;
 
-      await middleware(req, res, () => {
-        nextCalled = true;
+      const hasNext = await middleware(req, res, () => {
+        return true;
       });
 
-      if (!nextCalled) return;
+      if (!hasNext) return;
     }
     await finalHandler(req, res);
   }
