@@ -50,9 +50,8 @@ export class Router {
       const handler = this.apis[dest][method];
       await this.executeMiddlewares(req, res, [...this.middlewares], handler);
     } else {
-      res
-        .setResponseCode(STATUS_CODES[404])
-        .setHeader(HTTP_HEADERS.CONTENT_TYPE, CONTENT_TYPES.TEXT_PLAIN);
+      res.responseCode = STATUS_CODES[404];
+      res.headers[HTTP_HEADERS.CONTENT_TYPE] = CONTENT_TYPES.TEXT_PLAIN;
     }
   }
 }

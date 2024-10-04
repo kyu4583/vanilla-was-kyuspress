@@ -4,27 +4,9 @@ export class HttpResponse {
     this.headers = {};
   }
 
-  setVersion(version) {
-    this.version = version;
-    return this;
-  }
-
-  setResponseCode(responseCode) {
-    this.responseCode = responseCode;
-    return this;
-  }
-
-  setHeader(key, value) {
-    this.headers[key] = value;
-    return this;
-  }
-
   setBody(body) {
     this.body = body;
-    this.setHeader(
-      httpResponseHeaders.CONTENT_LENGTH,
-      Buffer.byteLength(body, "utf8"),
-    );
+    this.headers[httpResponseHeaders.CONTENT_LENGTH] = Buffer.byteLength(body, "utf8");
     return this;
   }
 

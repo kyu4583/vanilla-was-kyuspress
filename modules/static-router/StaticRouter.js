@@ -30,13 +30,8 @@ export class StaticRouter {
           path.join(projectRoot, this.path, request.destination),
           { encoding: EXTENSION_FILE_FORMATS[request.extension] },
         );
-      response
-        .setHeader(
-          HTTP_HEADERS.CONTENT_TYPE,
-          CONTENT_EXTENTSIONS[request.extension],
-        )
-        .setResponseCode(STATUS_CODES[200]);
-
+      response.headers[HTTP_HEADERS.CONTENT_TYPE] = CONTENT_EXTENTSIONS[request.extension];
+      response.responseCode = STATUS_CODES[200]
       response.setBody(data);
     } catch (err) {
       console.error(err);

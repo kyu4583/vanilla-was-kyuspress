@@ -55,9 +55,9 @@ export class HttpRequest {
 
   processMethod(socket) {
     const response = executeHttpMethod[this.method](this.destination);
-    response
-      .setVersion(this.version)
-      .setHeader(httpResponseHeaders.CONTENT_TYPE, this.getContentType());
+    response.version = this.version;
+    response.headers[httpResponseHeaders.CONTENT_TYPE] = this.getContentType();
+
     socket.write(response.toString());
   }
 }

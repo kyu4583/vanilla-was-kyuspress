@@ -1,6 +1,7 @@
 import { HttpResponse } from "../HttpResponse";
 import fs from "fs";
 import path from "path";
+import {STATUS_CODES} from "../../../http/constants/status/STATUS-CODES.js";
 
 export const executeHttpMethod = {
   GET: (destination) => {
@@ -9,7 +10,7 @@ export const executeHttpMethod = {
       "utf-8",
     );
     const response = new HttpResponse();
-    response.setResponseCode(200);
+    response.responseCode = STATUS_CODES[200];
     response.setBody(data);
     return response;
   },

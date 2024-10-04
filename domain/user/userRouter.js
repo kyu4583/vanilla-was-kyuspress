@@ -10,8 +10,7 @@ export const userRouter = new Router("/user");
 userRouter.post("/create", (req, res) => {
     const { userId, password, name } = parseContent(req);
     const user = saveUser(new User(userId, password, name));
-    res
-        .setVersion(DEFAULT.PROTOCOL_VERSION)
-        .setResponseCode(STATUS_CODES[200])
-        .setBody(JSON.stringify(user));
+    res.version = DEFAULT.PROTOCOL_VERSION;
+    res.responseCode = STATUS_CODES[200];
+    res.setBody(JSON.stringify(user));
 });

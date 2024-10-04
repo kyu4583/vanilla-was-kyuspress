@@ -15,7 +15,8 @@ export function createHttpSocketHandler(server) {
       const dataStr = data.toString();
       console.log(dataStr);
       const request = new HttpRequest(dataStr);
-      const response = new HttpResponse().setVersion("1.1");
+      const response = new HttpResponse();
+      response.version = "1.1";
 
       if (request.extension) {
         try {
@@ -30,9 +31,8 @@ export function createHttpSocketHandler(server) {
           const router = routerMap.get(request.destination);
           await router.route(request, response);
         } else {
-          response
-            .setResponseCode(STATUS_CODES[404])
-            .setHeader(HTTP_HEADERS.CONTENT_TYPE, CONTENT_TYPES.TEXT_PLAIN);
+          response.responseCode = STATUS_CODES[404];
+          response.headers[HTTP_HEADERS.CONTENT_TYPE] = CONTENT_TYPES.TEXT_PLAIN;
         }
       }
 
@@ -44,7 +44,7 @@ export function createHttpSocketHandler(server) {
       ) {
         socket.end();
       } else {
-        response.setHeader(HTTP_HEADERS.CONNECTION, "keep-alive");
+        response.headers[HTTP_HEADERS.CONNECTION] = "keep-alive";
       }
     });
   }
