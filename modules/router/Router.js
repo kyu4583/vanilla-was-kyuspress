@@ -1,7 +1,7 @@
 import { HTTP_METHODS } from "../http/constants/METHODS.js";
 import { STATUS_CODES } from "../http/constants/status/STATUS-CODES.js";
-import { HTTP_HEADERS } from "../http/constants/HEADERS.js";
-import { CONTENT_TYPES } from "../http/constants/CONTENT-TYPES.js";
+import {HttpResponse} from "../http/response/HttpResponse.js";
+import {createErrorResponse} from "../http/response/errorResponseCreater.js";
 
 export class Router {
   constructor(domainPath) {
@@ -40,16 +40,17 @@ export class Router {
     this.handleRequest(HTTP_METHODS.POST, path, handler);
   }
 
-  async route(req, res) {
+  async route(req) {
     const {method, destination: fullDest} = req;
     const dest = fullDest.replace(this.domainPath, "");
 
     if (this.apis[dest] && this.apis[dest][method]) {
       const handler = this.apis[dest][method];
+      const res = new HttpResponse();
       await this.executeMiddlewares(req, res, [...this.middlewares], handler);
+      return res;
     } else {
-      res.responseCode = STATUS_CODES[404];
-      res.headers[HTTP_HEADERS.CONTENT_TYPE] = CONTENT_TYPES.TEXT_PLAIN;
+      return createErrorResponse(STATUS_CODES[404]);
     }
   }
 }

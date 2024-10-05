@@ -5,6 +5,8 @@ import projectRoot from "../../config/projectRootPath.js";
 import { HTTP_HEADERS } from "../http/constants/HEADERS.js";
 import { STATUS_CODES } from "../http/constants/status/STATUS-CODES.js";
 import { CONTENT_EXTENTSIONS } from "../http/constants/CONTENT-TYPES.js";
+import {HttpResponse} from "../http/response/HttpResponse.js";
+import {createErrorResponse} from "../http/response/errorResponseCreater.js";
 
 export class StaticRouter {
   constructor() {
@@ -16,8 +18,8 @@ export class StaticRouter {
     else throw new Error(`path argument is not string type`);
   }
 
-  async getResource(request, response) {
-    if (this.path === null) throw new Error(`path is not configured`);
+  async getResourceResponse(request) {
+    if (this.path === null) return createErrorResponse(STATUS_CODES[404]);
     try {
       let data;
       if (request.extension === "html")
@@ -30,13 +32,15 @@ export class StaticRouter {
           path.join(projectRoot, this.path, request.destination),
           { encoding: EXTENSION_FILE_FORMATS[request.extension] },
         );
+
+      const response = new HttpResponse();
       response.headers[HTTP_HEADERS.CONTENT_TYPE] = CONTENT_EXTENTSIONS[request.extension];
       response.responseCode = STATUS_CODES[200]
       response.setBody(data);
+      return response;
     } catch (err) {
       console.error(err);
-      response.setBody(null);
-      throw new Error("failed get Resource");
+      return createErrorResponse(STATUS_CODES[500]);
     }
   }
 }
