@@ -15,9 +15,7 @@ export class Router {
   }
 
   async executeMiddlewares(req, res, middlewares, finalHandler) {
-    for (let i = 0; i < middlewares.length; i++) {
-      const middleware = middlewares[i];
-
+    for (const middleware of middlewares) {
       const hasNext = await middleware(req, res, () => {
         return true;
       });
