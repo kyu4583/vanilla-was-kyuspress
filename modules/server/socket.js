@@ -26,7 +26,7 @@ export function createHttpSocketHandler(server) {
         }
       }
 
-      if (response.body === null) {
+      if (!response.body) {
         if (routerMap.has(request.destination)) {
           const router = routerMap.get(request.destination);
           await router.route(request, response);

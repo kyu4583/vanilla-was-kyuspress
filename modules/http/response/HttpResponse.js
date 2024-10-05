@@ -1,31 +1,14 @@
-import { HTTP_HEADERS } from "../constants/HEADERS.js";
+import {HTTP_HEADERS} from "../constants/HEADERS.js";
+
 export class HttpResponse {
   constructor() {
+    this.version = "1.1";
     this.headers = {};
-    this.body = null;
   }
 
-  setVersion(version) {
-    this.version = version;
-    return this;
-  }
-
-  setResponseCode(responseCode) {
-    this.responseCode = responseCode;
-    return this;
-  }
-
-  setHeader(key, value) {
-    this.headers[key] = value;
-    return this;
-  }
-
-  setBody(body, format = "utf8") {
+  setBody(body) {
     this.body = body;
-    this.setHeader(
-      HTTP_HEADERS.CONTENT_LENGTH,
-      Buffer.byteLength(body, format),
-    );
+    this.headers[HTTP_HEADERS.CONTENT_LENGTH] = Buffer.byteLength(body, "utf8");
     return this;
   }
 
