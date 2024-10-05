@@ -36,15 +36,14 @@ export function createHttpSocketHandler(server) {
         }
       }
 
-      socket.write(response.toString());
       const connectionHeader = request.headers[HTTP_HEADERS.CONNECTION.toLowerCase()];
-      if (
-        !connectionHeader ||
-        connectionHeader !== "keep-alive"
-      ) {
-        socket.end();
-      } else {
+      if (connectionHeader === "keep-alive") {
         response.headers[HTTP_HEADERS.CONNECTION] = "keep-alive";
+        socket.write(response.toString());
+      } else {
+        response.headers[HTTP_HEADERS.CONNECTION] = "close";
+        socket.write(response.toString());
+        socket.end();
       }
     });
   }
