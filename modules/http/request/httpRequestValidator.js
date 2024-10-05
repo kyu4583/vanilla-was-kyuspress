@@ -40,9 +40,9 @@ function validateRequestLine(requestLine) {
 
 function validateHeaders(headerLines) {
   const validForm = /^[\w-]+: .+$/;
-  headerLines.forEach((line) => {
+  for (const line of headerLines) {
     if (!validForm.test(line)) return false;
-  });
+  }
   return true;
 }
 
