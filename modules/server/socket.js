@@ -2,6 +2,7 @@ import {HttpRequest} from "../http/request/HttpRequest.js";
 import {HTTP_HEADERS} from "../http/constants/HEADERS.js";
 import {STATUS_CODES} from "../http/constants/status/STATUS-CODES.js";
 import {createErrorResponse} from "../http/response/errorResponseCreater.js";
+import {logger} from "../../app.js";
 
 export function createHttpSocketHandler(server) {
 
@@ -12,7 +13,9 @@ export function createHttpSocketHandler(server) {
 
     socket.on("data", async (data) => {
       const dataStr = data.toString();
-      console.log(dataStr);
+      logger.info(`HTTP Request from client: ${socket.remoteAddress}`);
+      logger.http('HTTP Request', {request: dataStr});
+
       const request = new HttpRequest(dataStr);
 
       const response = await getResponse(request, staticRouter, routerMap);
@@ -31,6 +34,7 @@ async function getResponse(request, staticRouter, routerMap) {
       const router = routerMap.get(request.destination);
       return await router.route(request);
     } else {
+      logger.warn(`No router found for ${request.destination}`);
       return createErrorResponse(STATUS_CODES[404]);
     }
   }

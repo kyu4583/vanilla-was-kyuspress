@@ -2,9 +2,10 @@ import net from "net";
 import { createHttpSocketHandler } from "./socket.js";
 import { StaticRouter } from "../static-router/StaticRouter.js";
 import { RouterMap } from "../router/RouterMap.js";
+import {logger} from "../../app.js";
 
 const defaultServerListeningCallback = (port) => {
-  console.log(`server listening on port ${port}...`);
+  logger.info(`server listening on port ${port}...`);
 };
 
 export class Server {
