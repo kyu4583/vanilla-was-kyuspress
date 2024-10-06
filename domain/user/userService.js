@@ -1,7 +1,8 @@
-import { userDB } from "../../app.js";
-
-export function saveUser(user) {
-  userDB.push(user);
-  console.log(userDB);
-  return userDB[userDB.length - 1];
+export class UserService {
+  constructor(userRepository) {
+    this.userRepository = userRepository;
+  }
+  saveUser(user) {
+    return this.userRepository.save(user);
+  }
 }
