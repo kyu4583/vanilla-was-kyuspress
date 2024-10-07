@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <title>로그인</title>
     <link rel="stylesheet" href="/stylesheets/style.css" />
+    <script type="module" src="/javascripts/login.js"></script>
   </head>
   <body>
     <div class="container">
@@ -18,37 +19,37 @@
       <div class="userFormBanner">
         <div class="userFormBanner__title">로그인</div>
       </div>
-      <div class="userFormBody">
-        <div class="inputBox" id="emailInputBox">
-          <label class="inputBox__label" for="email">이메일</label>
-          <input
-            class="inputBox__input"
-            type="email"
-            id="email"
-            name="email"
-            placeholder="이메일을 입력해주세요"
-          />
-        </div>
-        <div class="inputBox" id="passwordInputBox">
-          <label class="inputBox__label" for="password">비밀번호</label>
-          <input
-            class="inputBox__input"
-            type="password"
-            id="password"
-            name="password"
-            placeholder="비밀번호를 입력해주세요"
-          />
+        <div class="loginForm" id="loginForm">
+          <div class="userFormBody">
+            <div class="inputBox" id="emailInputBox">
+              <label class="inputBox__label" for="email">이메일</label>
+              <input
+                class="inputBox__input"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="이메일을 입력해주세요"
+              />
+            </div>
+            <div class="inputBox" id="passwordInputBox">
+              <label class="inputBox__label" for="password">비밀번호</label>
+              <input
+                class="inputBox__input"
+                type="password"
+                id="password"
+                name="password"
+                placeholder="비밀번호를 입력해주세요"
+              />
+            </div>
+          </div>
+          <div class="loginButtonContainer">
+            <button class="buttonLarge" id="loginButton">로그인</button>
+            <p class="loginButtonCaption">
+              아직 회원가입을 안하셨나요?
+              <a class="loginButtonCaption__link" href="/user/form.html">회원가입하기</a>
+            </p>
+          </div>
         </div>
       </div>
-      <div class="loginButtonContainer">
-        <button class="buttonLarge" id="loginButton">로그인</button>
-        <p class="loginButtonCaption">
-          아직 회원가입을 안하셨나요?
-          <a class="loginButtonCaption__link" href="/user/form.html"
-            >회원가입하기</a
-          >
-        </p>
-      </div>
-    </div>
   </body>
 </html>

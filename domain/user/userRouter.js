@@ -1,5 +1,4 @@
 import {userService} from "../../config/domainConfig.js";
-import {User} from "./dto/in/User.js";
 import {DEFAULT} from "../../modules/http/constants/DEFAULT.js";
 import {STATUS_CODES} from "../../modules/http/constants/status/STATUS-CODES.js";
 import {Router} from "../../modules/router/Router.js";
@@ -8,9 +7,31 @@ import {parseContent} from "../../modules/http/request/contentParser.js";
 export const userRouter = new Router("/user");
 
 userRouter.post("/create", (req, res) => {
-    const { userId, password, name } = parseContent(req);
-    const user = userService.saveUser(new User(userId, password, name));
+    const { email, password, name } = parseContent(req);
+    const user = userService.registerUser({email, password, name});
     res.version = DEFAULT.PROTOCOL_VERSION;
     res.responseCode = STATUS_CODES[200];
-    res.setBody(JSON.stringify(user));
+    res.setBody(JSON.stringify(
+      {
+          email: user.email,
+          name: user.name
+      }
+    ));
+});
+
+userRouter.post("/login", (req, res) => {
+    const {email, password} = parseContent(req);
+    const user = userService.login(email, password);
+    if (user) {
+        res.version = DEFAULT.PROTOCOL_VERSION;
+        res.responseCode = STATUS_CODES[200];
+        res.setBody(JSON.stringify(
+          {
+              email: user.email,
+              name: user.name
+          }));
+    } else {
+        res.version = DEFAULT.PROTOCOL_VERSION;
+        res.responseCode = STATUS_CODES[401];
+    }
 });

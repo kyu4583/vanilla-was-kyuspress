@@ -13,7 +13,6 @@ export function createHttpSocketHandler(server) {
 
     socket.on("data", async (data) => {
       const dataStr = data.toString();
-      logger.info(`HTTP Request from client: ${socket.remoteAddress}`);
       logger.http('HTTP Request', {request: dataStr});
 
       const request = new HttpRequest(dataStr);

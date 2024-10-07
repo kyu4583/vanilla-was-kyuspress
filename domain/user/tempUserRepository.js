@@ -8,7 +8,7 @@ export class tempUserRepository {
     return this.users[this.users.length - 1];
   }
 
-  getById(id) {
-    return this.users.find((user) => user.id === id);
+  getByEmail(email) {
+    return this.users.find((user) => user.email === email);
   }
 }
