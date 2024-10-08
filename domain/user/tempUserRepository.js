@@ -1,5 +1,20 @@
-export class tempUserRepository {
+class UserRepository {
   constructor() {
+  }
+
+  save(user) {
+    throw new Error("UserRepository가 구현되지 않았습니다.");
+  }
+
+  getByEmail(email) {
+    throw new Error("UserRepository가 구현되지 않았습니다.");
+  }
+
+}
+
+export class tempUserRepository extends UserRepository {
+  constructor() {
+    super();
     this.users = [];
   }
 
