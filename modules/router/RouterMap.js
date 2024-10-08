@@ -1,18 +1,27 @@
 export class RouterMap extends Map {
-    addRouter(router) {
-        this.set(router.domainPath, router);
-    }
+  constructor() {
+    super();
+  }
 
-    get(requestPath) {
-        for (const [domainPath, router] of this) {
-            if (requestPath.startsWith(domainPath)) {
-                return router;
-            }
-        }
-        return null;
-    }
+  addRouter(router) {
+    this.set(router.domainPath, router);
+  }
 
-    has(requestPath) {
-        return this.get(requestPath) !== null;
+  set(key, value) {
+    value.parentMap = this;
+    return super.set(key, value);
+  }
+
+  get(requestPath) {
+    for (const [domainPath, router] of this) {
+      if (requestPath.startsWith(domainPath)) {
+        return router;
+      }
     }
+    return null;
+  }
+
+  has(requestPath) {
+    return this.get(requestPath) !== null;
+  }
 }

@@ -12,6 +12,8 @@ export class Server {
   constructor() {
     this.server = null;
     this.routerMap = new RouterMap();
+    this.routerMap.app = this;
+    this.middlewares = [];
     this.staticRouter = new StaticRouter();
     this.socketHandler = createHttpSocketHandler(this);
   }
@@ -39,5 +41,9 @@ export class Server {
 
   setStaticPath(path) {
     this.staticRouter.setPath(path);
+  }
+
+  use(middleware) {
+    this.middlewares.push(middleware);
   }
 }

@@ -14,15 +14,19 @@ export class Router {
     this.middlewares.push(middleware);
   }
 
-  async executeMiddlewares(req, res, middlewares, finalHandler) {
-    for (const middleware of middlewares) {
-      const hasNext = await middleware(req, res, () => {
-        return true;
-      });
+  async executeMiddlewares(req, res, routerMiddlewares, finalHandler) {
+    const appMiddlewares = this.parentMap.app.middlewares;
+    const middlewares = [...appMiddlewares, ...routerMiddlewares];
 
-      if (!hasNext) return;
-    }
-    await finalHandler(req, res);
+    const next = async () => {
+      if (middlewares.length > 0) {
+        const middleware = middlewares.shift();
+        await middleware(req, res, next);
+      } else {
+        await finalHandler(req, res);
+      }
+    };
+    await next();
   }
 
   handleRequest(method, dest, handler) {
