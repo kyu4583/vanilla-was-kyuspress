@@ -31,7 +31,9 @@ userRouter.post("/login", (req, res) => {
               name: user.name
           }));
     } else {
-        res.version = DEFAULT.PROTOCOL_VERSION;
-        res.responseCode = STATUS_CODES[401];
+        const err = new Error();
+        err.customCode = STATUS_CODES[401];
+        err.customMessage = "Unauthorized";
+        throw err;
     }
 });
