@@ -1,11 +1,15 @@
 import { Server } from "./modules/server/server.js";
 import { initLogger } from "./log/log.js";
 import { userRouter } from "./domain/user/userRouter.js";
+import {SessionPool} from "./middleware/session.js";
 import {defaultErrorMiddleware} from "./middleware/defaultErrorMiddleware.js";
 
 export const logger = initLogger("dev");
 
 const server = new Server();
+
+export const sessionPool = new SessionPool();
+server.use(sessionPool.middleware());
 server.setStaticPath("static");
 server.addRouter(userRouter);
 server.use(defaultErrorMiddleware);

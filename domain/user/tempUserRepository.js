@@ -10,6 +10,9 @@ class UserRepository {
     throw new Error("UserRepository가 구현되지 않았습니다.");
   }
 
+  getAll() {
+    throw new Error("UserRepository가 구현되지 않았습니다.");
+  }
 }
 
 export class tempUserRepository extends UserRepository {
@@ -25,5 +28,11 @@ export class tempUserRepository extends UserRepository {
 
   getByEmail(email) {
     return this.users.find((user) => user.email === email);
+  }
+
+  getAll() {
+    return this.users.map((user) => {
+      return { email: user.email, name: user.name };
+    });
   }
 }

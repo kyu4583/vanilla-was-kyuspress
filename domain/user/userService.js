@@ -1,9 +1,10 @@
-import { logger } from "../../app.js";
+import {logger} from "../../app.js";
 
 export class UserService {
   constructor(userRepository) {
     this.userRepository = userRepository;
   }
+
   registerUser(user) {
     const savedUser = this.userRepository.save(user);
     logger.info(`User saved: ${savedUser.email}`);
@@ -19,4 +20,7 @@ export class UserService {
     return null;
   }
 
+  getUserList() {
+    return this.userRepository.getAll();
+  }
 }
