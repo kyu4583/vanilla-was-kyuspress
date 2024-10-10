@@ -1,13 +1,13 @@
 import {v4 as uuidv4} from 'uuid';
 
 const TEN_HOURS = 1000 * 60 * 60 * 10;
-const TEN_MINUETS = 1000 * 60 * 10;
+const TEN_MINUTES = 1000 * 60 * 10;
 const TEN_SECONDS = 1000 * 10;
 
 export class SessionPool {
   constructor() {
     this.sessions = new Map();
-    this.expireTime = TEN_MINUETS;
+    this.expireTime = TEN_MINUTES;
     this.garbageCollectDuration = TEN_HOURS;
     this.garbageCollection();
   }
