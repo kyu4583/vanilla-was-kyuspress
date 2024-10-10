@@ -1,5 +1,6 @@
 import {v4 as uuidv4} from 'uuid';
 
+const TEN_HOURS = 1000 * 60 * 60 * 10;
 const TEN_MINUETS = 1000 * 60 * 10;
 const TEN_SECONDS = 1000 * 10;
 
@@ -7,7 +8,7 @@ export class SessionPool {
   constructor() {
     this.sessions = new Map();
     this.expireTime = TEN_MINUETS;
-    this.garbageCollectDuration = TEN_MINUETS;
+    this.garbageCollectDuration = TEN_HOURS;
     this.garbageCollection();
   }
 
@@ -15,11 +16,13 @@ export class SessionPool {
     const garbageCollect = () => {
       const now = Date.now();
       for (const [token, session] of this.sessions) {
-        if (session.expireAt < now) this.sessions.delete(token);
+        if (session.expireAt < now)
+          this.sessions.delete(token);
+        else
+          break;
       }
-      setTimeout(garbageCollect, this.garbageCollectDuration);
     }
-    garbageCollect();
+    setInterval(garbageCollect, this.garbageCollectDuration);
   }
 
   createSession(obj) {
@@ -48,10 +51,19 @@ export class SessionPool {
     return this.sessions.get(token);
   }
 
-  refreshSession(token) {
+  popSession(token) {
     const session = this.getSession(token);
     if (session) {
+      this.sessions.delete(token);
+    }
+    return session;
+  }
+
+  refreshSession(token) {
+    const session = this.popSession(token);
+    if (session) {
       session.expireAt = Date.now() + this.expireTime;
+      this.sessions.set(token, session);
     }
   }
 
