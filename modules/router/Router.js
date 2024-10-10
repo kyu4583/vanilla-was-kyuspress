@@ -13,7 +13,14 @@ export class Router {
   }
 
   use(middleware) {
-    this.middlewares.push(middleware);
+    if (typeof middleware === "function") {
+      if (middleware.length === 3) {
+        this.middlewares.push(middleware);
+      }
+      if (middleware.length === 4) {
+        this.errorMiddlewares.push(middleware);
+      }
+    }
   }
 
   async executeMiddlewares(req, res, routerMiddlewares, finalHandler) {
