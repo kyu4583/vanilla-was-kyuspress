@@ -18,10 +18,14 @@ function addLoginEventListener(form) {
       })
         .then((response) => {
           if (response.ok) {
-            location.href = "/index.html";
+            return response.json();
           } else {
             alert("이메일 혹은 비밀번호가 올바르지 않습니다.");
           }
+        })
+        .then((responseJson) => {
+          sessionStorage.setItem("authorization", responseJson.authorization);
+          location.href = "/index.html";
         });
     }
   })
