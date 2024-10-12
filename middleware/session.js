@@ -75,46 +75,44 @@ export class SessionPool {
     this.sessions.delete(token);
   }
 
-  middleware() {
-    return (req, res, next) => {
-      const [route, method] = [req.destination, req.method];
-      const isPublicRoute = PUBLIC_ROUTES[route] && PUBLIC_ROUTES[route].includes(method);
-      const token = req.headers[HTTP_HEADERS.AUTHORIZATION];
+  middleware = async (req, res, next) => {
+    const [route, method] = [req.destination, req.method];
+    const isPublicRoute = PUBLIC_ROUTES[route] && PUBLIC_ROUTES[route].includes(method);
+    const token = req.headers[HTTP_HEADERS.AUTHORIZATION];
 
-      const handleNoToken = () => {
+    const handleNoToken = async () => {
+      if (isPublicRoute) {
+        req.headers[HTTP_HEADERS.AUTHORIZATION] = "unauthorized";
+        await next();
+      } else {
+        const err = new Error();
+        err.customCode = STATUS_CODES[302];
+        err.customMessage = "Unauthorized";
+        await next(err);
+      }
+    }
+
+    const handleToken = async (token) => {
+      const obj = this.authenticate(token);
+      if (obj) {
+        await next();
+      } else {
         if (isPublicRoute) {
           req.headers[HTTP_HEADERS.AUTHORIZATION] = "unauthorized";
-          next();
+          await next();
         } else {
           const err = new Error();
           err.customCode = STATUS_CODES[302];
-          err.customMessage = "Unauthorized";
-          next(err);
+          err.customMessage = "Session Expired";
+          await next(err);
         }
       }
+    }
 
-      const handleToken = (token) => {
-        const obj = this.authenticate(token);
-        if (obj) {
-          next();
-        } else {
-          if (isPublicRoute) {
-            req.headers[HTTP_HEADERS.AUTHORIZATION] = "unauthorized";
-            next();
-          } else {
-            const err = new Error();
-            err.customCode = STATUS_CODES[302];
-            err.customMessage = "Session Expired";
-            next(err);
-          }
-        }
-      }
-
-      if (token) {
-        handleToken(token);
-      } else {
-        handleNoToken();
-      }
+    if (token) {
+      await handleToken(token);
+    } else {
+      await handleNoToken();
     }
   }
 }

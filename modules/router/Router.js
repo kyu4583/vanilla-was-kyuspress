@@ -1,7 +1,4 @@
 import { HTTP_METHODS } from "../http/constants/METHODS.js";
-import { STATUS_CODES } from "../http/constants/status/STATUS-CODES.js";
-import {HttpResponse} from "../http/response/HttpResponse.js";
-import {createErrorResponse} from "../http/response/errorResponseCreater.js";
 import {logger} from "../../app.js";
 
 export class Router {
@@ -12,23 +9,44 @@ export class Router {
     this.errorMiddlewares = [];
   }
 
-  use(middleware) {
-    if (typeof middleware === "function") {
-      if (middleware.length === 3) {
-        this.middlewares.push(middleware);
+  get(path, handler) {
+    this.handleRequest(HTTP_METHODS.GET, path, handler);
+  }
+
+  post(path, handler) {
+    this.handleRequest(HTTP_METHODS.POST, path, handler);
+  }
+
+  handleRequest(method, dest, handler) {
+    if (!this.apis[dest]) {
+      this.apis[dest] = {};
+    }
+    this.apis[dest][method] = handler;
+  }
+
+  use(args) {
+    if (typeof args === "function") {
+      const middleware = args;
+      if (typeof middleware === "function") {
+        if (middleware.length === 3) {
+          this.middlewares.push(middleware);
+        }
+        if (middleware.length === 4) {
+          this.errorMiddlewares.push(middleware);
+        }
       }
-      if (middleware.length === 4) {
-        this.errorMiddlewares.push(middleware);
-      }
+    }
+    else if (args.middleware) {
+      this.use(args.middleware);
+    }
+    else {
+      logger.error("Invalid Middleware", args);
     }
   }
 
-  async executeMiddlewares(req, res, routerMiddlewares, finalHandler) {
-    const appMiddlewares = this.parentMap.app.middlewares;
-    const appErrorMiddlewares = this.parentMap.app.errorMiddlewares;
-
-    const middlewares = [...appMiddlewares, ...routerMiddlewares];
-    const errorMiddlewares = [...appErrorMiddlewares, ...this.errorMiddlewares];
+  async executeMiddlewares(req, res, finalHandler) {
+    const middlewares = [...this.middlewares];
+    const errorMiddlewares = [...this.errorMiddlewares];
 
     const next = async (err) => {
       if (err) {
@@ -41,7 +59,7 @@ export class Router {
         } catch (e) {
           await errorNext(e);
         }
-      } else {
+      } else if (finalHandler) {
         try {
           await finalHandler(req, res);
         } catch (e) {
@@ -61,33 +79,18 @@ export class Router {
     await next();
   }
 
-  handleRequest(method, dest, handler) {
-    if (!this.apis[dest]) {
-      this.apis[dest] = {};
-    }
-    this.apis[dest][method] = handler;
-  }
-
-  get(path, handler) {
-    this.handleRequest(HTTP_METHODS.GET, path, handler);
-  }
-
-  post(path, handler) {
-    this.handleRequest(HTTP_METHODS.POST, path, handler);
-  }
-
-  async route(req) {
+  async route(req, res) {
     const {method, destination: fullDest} = req;
-    const dest = fullDest.replace(this.domainPath, "");
+    const inDomainDest = fullDest.replace(this.domainPath, "");
+    const handler = this.apis[inDomainDest][method];
 
-    if (this.apis[dest] && this.apis[dest][method]) {
-      const handler = this.apis[dest][method];
-      const res = new HttpResponse();
-      await this.executeMiddlewares(req, res, [...this.middlewares], handler);
-      return res;
-    } else {
-      logger.warn(`Route not found: ${method} ${fullDest}`, req);
-      return createErrorResponse(STATUS_CODES[404]);
+    await this.executeMiddlewares(req, res, handler);
+  }
+
+  middleware = async (req, res, next) => {
+    if (!req.extension && req.destination.startsWith(this.domainPath)) {
+      await this.route(req, res);
     }
+    await next();
   }
 }
