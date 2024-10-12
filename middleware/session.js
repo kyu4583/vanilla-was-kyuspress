@@ -87,7 +87,7 @@ export class SessionPool {
           next();
         } else {
           const err = new Error();
-          err.customCode = STATUS_CODES[401];
+          err.customCode = STATUS_CODES[302];
           err.customMessage = "Unauthorized";
           next(err);
         }
@@ -103,7 +103,7 @@ export class SessionPool {
             next();
           } else {
             const err = new Error();
-            err.customCode = STATUS_CODES[401];
+            err.customCode = STATUS_CODES[302];
             err.customMessage = "Session Expired";
             next(err);
           }

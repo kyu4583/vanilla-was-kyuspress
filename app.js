@@ -3,6 +3,7 @@ import { initLogger } from "./log/log.js";
 import { userRouter } from "./domain/user/userRouter.js";
 import {SessionPool} from "./middleware/session.js";
 import {defaultErrorMiddleware} from "./middleware/defaultErrorMiddleware.js";
+import {redirectionErrorMiddleware} from "./middleware/redirectionErrorMiddleware.js";
 
 export const logger = initLogger("dev");
 
@@ -12,6 +13,7 @@ export const sessionPool = new SessionPool();
 server.use(sessionPool.middleware());
 server.setStaticPath("static");
 server.addRouter(userRouter);
+server.use(redirectionErrorMiddleware);
 server.use(defaultErrorMiddleware);
 server.initServer();
 server.listen(3000);
