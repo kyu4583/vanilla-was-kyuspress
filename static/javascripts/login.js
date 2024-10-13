@@ -1,8 +1,3 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("loginForm");
-  addLoginEventListener(form);
-});
-
 function addLoginEventListener(form) {
   form.addEventListener("click", (evt) => {
     if (evt.target.closest('#loginButton')) {
@@ -35,3 +30,6 @@ function encodeFormData(data) {
   return Object.keys(data).map((key) =>
     `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`).join("&");
 }
+
+const form = document.getElementById("loginForm");
+addLoginEventListener(form);

@@ -35,7 +35,5 @@ function encodeFormData(data) {
     `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`).join("&");
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("signupForm");
-  form.addEventListener("submit", submitForm);
-});
+const form = document.getElementById("signupForm");
+form.addEventListener("submit", submitForm);

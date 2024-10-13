@@ -38,13 +38,11 @@ export class Server {
   use(args) {
     if (typeof args === "function") {
       const middleware = args;
-      if (typeof middleware === "function") {
-        if (middleware.length === 3) {
-          this.middlewares.push(middleware);
-        }
-        if (middleware.length === 4) {
-          this.errorMiddlewares.push(middleware);
-        }
+      if (middleware.length === 3) {
+        this.middlewares.push(middleware);
+      }
+      if (middleware.length === 4) {
+        this.errorMiddlewares.push(middleware);
       }
     }
     else if (args.middleware) {
