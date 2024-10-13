@@ -6,29 +6,33 @@ import {HTTP_HEADERS} from "../modules/http/constants/HEADERS.js";
 const TEN_HOURS = 1000 * 60 * 60 * 10;
 const TEN_MINUTES = 1000 * 60 * 10;
 const TEN_SECONDS = 1000 * 10;
+const DEFAULT_MAX_SESSIONS = 10000;
 
 export class SessionPool {
-  constructor(expireTime = TEN_MINUTES, garbageCollectDuration = TEN_HOURS) {
+  constructor(maxSessions = DEFAULT_MAX_SESSIONS, expireTime = TEN_MINUTES, garbageCollectDuration = TEN_HOURS) {
     this.sessions = new Map();
+    this.maxSessions = maxSessions;
     this.expireTime = expireTime;
     this.garbageCollectDuration = garbageCollectDuration;
-    this.garbageCollection();
+    this.startGCInterval();
   }
 
-  garbageCollection() {
-    const garbageCollect = () => {
-      const now = Date.now();
-      for (const [token, session] of this.sessions) {
-        if (session.expireAt < now)
-          this.sessions.delete(token);
-        else
-          break;
-      }
+  startGCInterval() {
+    setInterval(this.garbageCollect, this.garbageCollectDuration);
+  }
+
+  garbageCollect = () => {
+    const now = Date.now();
+    for (const [token, session] of this.sessions) {
+      if (session.expireAt < now)
+        this.sessions.delete(token);
+      else
+        break;
     }
-    setInterval(garbageCollect, this.garbageCollectDuration);
   }
 
   createSession(obj) {
+    this.allocateSessionSpace();
     const session = {
       obj,
       token: uuidv4(),
@@ -36,6 +40,16 @@ export class SessionPool {
     };
     this.sessions.set(session.token, session);
     return session.token;
+  }
+
+  allocateSessionSpace() {
+    if (this.sessions.size > this.maxSessions) {
+      this.garbageCollect();
+      if (this.sessions.size > this.maxSessions) {
+        const firstKey = this.sessions.keys().next().value;
+        this.sessions.delete(firstKey);
+      }
+    }
   }
 
   authenticate(token) {
