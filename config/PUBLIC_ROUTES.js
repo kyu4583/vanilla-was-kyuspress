@@ -5,6 +5,7 @@ export const PUBLIC_ROUTES = {
   "/javascripts/form.js": [HTTP_METHODS.GET],
   "/javascripts/login.js": [HTTP_METHODS.GET],
   "/index.html": [HTTP_METHODS.GET],
+  "/favicon.ico": [HTTP_METHODS.GET],
   "/user/login.html": [HTTP_METHODS.GET],
   "/user/form.html": [HTTP_METHODS.GET],
   "/user/login": [HTTP_METHODS.POST],
