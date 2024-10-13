@@ -6,6 +6,7 @@ export const redirectionErrorMiddleware = (err, req, res, next) => {
       redirectLogin(err, req, res, next);
     }
   }
+  next(err);
 }
 
 function redirectLogin(err, req, res, next) {

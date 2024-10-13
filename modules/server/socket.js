@@ -7,7 +7,7 @@ export function createHttpSocketHandler(server) {
 
   return function httpSocketHandler(socket) {
 
-    const route = server.route.bind(server);
+    const route = server.route;
 
     socket.on("data", async (data) => {
       const dataStr = data.toString();

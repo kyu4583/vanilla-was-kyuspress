@@ -55,7 +55,7 @@ export class Server {
     }
   }
 
-  async route(req) {
+  route = async (req) => {
     const res = new HttpResponse();
 
     await this.executeMiddlewares(req, res);
@@ -71,30 +71,55 @@ export class Server {
 
   async executeMiddlewares(req, res) {
     const middlewares = [...this.middlewares];
+
+    for (let i = 0; i < middlewares.length; i++) {
+      const middleware = middlewares[i];
+      let hasNext = false;
+
+      const next = async (err) => {
+        if (err)
+          throw err;
+        else
+          hasNext = true;
+      }
+
+      try {
+        await middleware(req, res, next);
+      } catch (err) {
+        await this.executeErrorMiddlewares(err, req, res);
+      }
+
+      if (!hasNext)
+        break;
+    }
+  }
+
+  async executeErrorMiddlewares(err, req, res) {
     const errorMiddlewares = [...this.errorMiddlewares];
 
-    const next = async (err) => {
-      if (err) {
-        await errorNext(err);
-      }
-      else if (middlewares.length > 0) {
-        const middleware = middlewares.shift();
-        try {
-          await middleware(req, res, next);
-        } catch (e) {
-          await errorNext(e);
-        }
-      }
-    };
-
-    const errorNext = async (err) => {
-      if (errorMiddlewares.length > 0) {
-        const errorMiddleware = errorMiddlewares.shift();
-        await errorMiddleware(err, req, res, errorNext);
-      }
-      else throw err;
+    if (errorMiddlewares.length === 0) {
+      throw err;
     }
 
-    await next();
+    for (let i = 0; i < errorMiddlewares.length; i++) {
+      const errorMiddleware = errorMiddlewares[i];
+      let hasNext = false;
+
+      const next = (e) => {
+        err = e? e : err;
+        hasNext = true;
+        if (i >= errorMiddlewares.length - 1)
+          throw err;
+      }
+
+      try {
+        await errorMiddleware(err, req, res, next);
+      } catch (e) {
+        next(e);
+      }
+
+      if (!hasNext)
+        break;
+    }
   }
 }

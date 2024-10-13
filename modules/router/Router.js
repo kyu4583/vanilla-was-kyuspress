@@ -44,42 +44,61 @@ export class Router {
     }
   }
 
-  async executeMiddlewares(req, res, finalHandler) {
-    const middlewares = [...this.middlewares];
-    const errorMiddlewares = [...this.errorMiddlewares];
+  executeMiddlewares = async (req, res, finalHandler) => {
+    const middlewares = [...this.middlewares, finalHandler];
 
-    const next = async (err) => {
-      if (err) {
-        await errorNext(err);
-      }
-      else if (middlewares.length > 0) {
-        const middleware = middlewares.shift();
-        try {
-          await middleware(req, res, next);
-        } catch (e) {
-          await errorNext(e);
-        }
-      } else if (finalHandler) {
-        try {
-          await finalHandler(req, res);
-        } catch (e) {
-          await errorNext(e);
-        }
-      }
-    };
+    for (let i = 0; i < middlewares.length; i++) {
+      const middleware = middlewares[i];
+      let hasNext = false;
 
-    const errorNext = async (err) => {
-      if (errorMiddlewares.length > 0) {
-        const errorMiddleware = errorMiddlewares.shift();
-        await errorMiddleware(err, req, res, errorNext);
+      const next = async (err) => {
+        if (err)
+          throw err;
+        else
+          hasNext = true;
       }
-      else throw err;
+
+      try {
+        await middleware(req, res, next);
+      } catch (err) {
+        await this.executeErrorMiddlewares(err, req, res);
+      }
+
+      if (!hasNext)
+        break;
     }
-
-    await next();
   }
 
-  async route(req, res) {
+  executeErrorMiddlewares = async (err, req, res) => {
+    const errorMiddlewares = [...this.errorMiddlewares];
+
+    if (errorMiddlewares.length === 0) {
+      throw err;
+    }
+
+    for (let i = 0; i < errorMiddlewares.length; i++) {
+      const errorMiddleware = errorMiddlewares[i];
+      let hasNext = false;
+
+      const next = (e) => {
+        err = e? e : err;
+        hasNext = true;
+        if (i >= errorMiddlewares.length - 1)
+          throw err;
+      }
+
+      try {
+        await errorMiddleware(err, req, res, next);
+      } catch (e) {
+        next(e);
+      }
+
+      if (!hasNext)
+        break;
+    }
+  }
+
+  route = async (req, res) => {
     const {method, destination: fullDest} = req;
     const inDomainDest = fullDest.replace(this.domainPath, "");
     const handler = this.apis[inDomainDest][method];
