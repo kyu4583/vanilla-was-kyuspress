@@ -73,14 +73,13 @@ export class Router {
       throw err;
     }
 
-    for (let i = 0; i < errorMiddlewares.length; i++) {
-      const errorMiddleware = errorMiddlewares[i];
+    for (const errorMiddleware of errorMiddlewares) {
       let hasNext = false;
 
       const next = (e) => {
         err = e? e : err;
         hasNext = true;
-        if (i >= errorMiddlewares.length - 1)
+        if (errorMiddlewares.indexOf(errorMiddleware) === errorMiddlewares.length - 1)
           throw err;
       }
 
