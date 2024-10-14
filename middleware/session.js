@@ -97,28 +97,28 @@ export class SessionPool {
     const handleNoToken = async () => {
       if (isPublicRoute) {
         req.headers[HTTP_HEADERS.AUTHORIZATION] = "unauthorized";
-        await next();
+        next();
       } else {
         const err = new Error();
         err.customCode = STATUS_CODES[302];
         err.customMessage = "Unauthorized";
-        await next(err);
+        next(err);
       }
     }
 
     const handleToken = async (token) => {
       const obj = this.authenticate(token);
       if (obj) {
-        await next();
+        next();
       } else {
         if (isPublicRoute) {
           req.headers[HTTP_HEADERS.AUTHORIZATION] = "unauthorized";
-          await next();
+          next();
         } else {
           const err = new Error();
           err.customCode = STATUS_CODES[302];
           err.customMessage = "Session Expired";
-          await next(err);
+          next(err);
         }
       }
     }

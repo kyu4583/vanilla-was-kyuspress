@@ -48,7 +48,7 @@ export class Router {
     for (const middleware of middlewares) {
       let hasNext = false;
 
-      const next = async (err) => {
+      const next = (err) => {
         if (err)
           throw err;
         else
@@ -107,6 +107,6 @@ export class Router {
     if (!req.extension && req.destination.startsWith(this.domainPath)) {
       await this.route(req, res);
     }
-    await next();
+    next();
   }
 }

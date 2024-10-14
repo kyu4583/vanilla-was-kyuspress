@@ -73,7 +73,7 @@ export class Server {
     for (const middleware of middlewares) {
       let hasNext = false;
 
-      const next = async (err) => {
+      const next = (err) => {
         if (err)
           throw err;
         else

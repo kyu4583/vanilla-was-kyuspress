@@ -56,6 +56,6 @@ export class StaticRouter {
         throw err;
       }
     }
-    await next();
+    next();
   }
 }
