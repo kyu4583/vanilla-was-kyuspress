@@ -70,8 +70,7 @@ export class Server {
   async executeMiddlewares(req, res) {
     const middlewares = [...this.middlewares];
 
-    for (let i = 0; i < middlewares.length; i++) {
-      const middleware = middlewares[i];
+    for (const middleware of middlewares) {
       let hasNext = false;
 
       const next = async (err) => {
