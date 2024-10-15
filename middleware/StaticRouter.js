@@ -1,11 +1,11 @@
 import fs from "fs/promises";
 import path from "path";
-import {EXTENSION_FILE_FORMATS} from "../http/constants/CONTENT-TYPES.js";
-import projectRoot from "../../config/projectRootPath.js";
-import {HTTP_HEADERS} from "../http/constants/HEADERS.js";
-import {STATUS_CODES} from "../http/constants/status/STATUS-CODES.js";
-import {CONTENT_EXTENTSIONS} from "../http/constants/CONTENT-TYPES.js";
-import {logger} from "../../app.js";
+import {EXTENSION_FILE_FORMATS} from "../modules/http/constants/CONTENT-TYPES.js";
+import projectRoot from "../config/projectRootPath.js";
+import {HTTP_HEADERS} from "../modules/http/constants/HEADERS.js";
+import {STATUS_CODES} from "../modules/http/constants/status/STATUS-CODES.js";
+import {CONTENT_EXTENTSIONS} from "../modules/http/constants/CONTENT-TYPES.js";
+import {logger} from "../app.js";
 
 export class StaticRouter {
   constructor(path = "static") {

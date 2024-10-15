@@ -4,7 +4,7 @@ import { userRouter } from "./domain/user/userRouter.js";
 import {SessionPool} from "./middleware/session.js";
 import {defaultErrorMiddleware} from "./middleware/defaultErrorMiddleware.js";
 import {redirectionErrorMiddleware} from "./middleware/redirectionErrorMiddleware.js";
-import {StaticRouter} from "./modules/static-router/StaticRouter.js";
+import {StaticRouter} from "./middleware/StaticRouter.js";
 
 export const logger = initLogger("dev");
 
