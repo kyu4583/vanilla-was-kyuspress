@@ -5,7 +5,12 @@ import {logger} from "../app.js";
 
 export const defaultErrorMiddleware = (err, req, res, errorNext) => {
   if (err.customCode) {
-    logger.warn("Error Caught", err);
+    if (err.customCode >= 500) {
+      logger.error("Error Caught", err);
+    }
+    else {
+      logger.warn("Error Caught", err);
+    }
     res.responseCode = err.customCode;
     res.headers[HTTP_HEADERS.CONTENT_TYPE] = CONTENT_TYPES.TEXT_PLAIN;
     res.setBody(err.customMessage);
