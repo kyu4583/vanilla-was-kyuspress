@@ -1,17 +1,19 @@
+import {ImplError} from "../../config/customError/ImplError.js";
+
 class UserRepository {
   constructor() {
   }
 
   save(user) {
-    throw new Error("UserRepository가 구현되지 않았습니다.");
+    throw new ImplError("UserRepository");
   }
 
   getByEmail(email) {
-    throw new Error("UserRepository가 구현되지 않았습니다.");
+    throw new ImplError("UserRepository");
   }
 
   getAll() {
-    throw new Error("UserRepository가 구현되지 않았습니다.");
+    throw new ImplError("UserRepository");
   }
 }
 
