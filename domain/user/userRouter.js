@@ -4,6 +4,7 @@ import {STATUS_CODES} from "../../modules/http/constants/status/STATUS-CODES.js"
 import {Router} from "../../modules/router/Router.js";
 import {parseContent} from "../../modules/http/request/contentParser.js";
 import {sessionPool} from "../../app.js";
+import {LoginError} from "../../config/customError/LoginError.js";
 
 export const userRouter = new Router("/user");
 
@@ -33,10 +34,7 @@ userRouter.post("/login", (req, res) => {
         authorization: sessionPool.createSession(user),
       }));
   } else {
-    const err = new Error();
-    err.customCode = STATUS_CODES[401];
-    err.customMessage = "Invalid email or password";
-    throw err;
+    throw new LoginError();
   }
 });
 
